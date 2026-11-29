@@ -15,22 +15,30 @@ test.describe("marketing page", () => {
     const response = await page.goto("/");
     expect(response?.ok()).toBe(true);
     await expect(
-      page.getByRole("heading", { name: "Support that shows its work." }),
+      page.getByRole("heading", {
+        name: /Every answer\.\s*Accounted for\./,
+      }),
     ).toBeVisible();
-    await expect(page).toHaveTitle("Lattice — Support that shows its work.");
-    await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
+    await expect(page).toHaveTitle("Lattice — Every answer. Accounted for.");
+    await expect(page.locator(".lattice-header")).not.toHaveClass(
+      /lattice-header-scrolled/,
+    );
 
-    await page.locator(".hero .quiet-link").click();
+    await page.getByRole("link", { name: "Explore the workflow" }).click();
     await expect(page).toHaveURL(/#workflow$/);
     await expect(
       page.getByRole("heading", {
-        name: "From first document to published answer.",
+        name: /A maintenance loop,\s*not a one-time setup\./,
       }),
     ).toBeVisible();
-    await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
+    await expect(page.locator(".lattice-header")).toHaveClass(
+      /lattice-header-scrolled/,
+    );
 
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
+    await expect(page.locator(".lattice-header")).not.toHaveClass(
+      /lattice-header-scrolled/,
+    );
 
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations, JSON.stringify(axe.violations, null, 2)).toEqual([]);
@@ -41,7 +49,7 @@ test.describe("marketing page", () => {
     expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   });
 
-  test("supports the proof, install, and FAQ interactions", async ({
+  test("supports knowledge inspection, citations, correction workflow, evaluation, widget preview, and FAQ", async ({
     page,
     isMobile,
   }) => {
@@ -49,51 +57,81 @@ test.describe("marketing page", () => {
     await page.context().grantPermissions(["clipboard-write"]);
     await page.goto("/");
 
-    const pause = page.getByRole("button", { name: "Pause capabilities" });
-    await pause.click();
+    // Knowledge source switching
+    await page
+      .getByRole("tab", { name: /Workspace migration guide/ })
+      .click();
     await expect(
-      page.getByRole("button", { name: "Play capabilities" }),
-    ).toHaveAttribute("aria-pressed", "true");
+      page.getByText("Page 11 diagram skipped OCR", { exact: false }),
+    ).toBeVisible();
 
-    const testStep = page.getByRole("button", { name: /^Test/ });
-    await testStep.click();
-    await expect(testStep).toHaveAttribute("aria-current", "step");
-    await expect(page.locator("#workflow-panel-test")).toBeVisible();
+    // Citation inspection & undocumented handoff
+    await page
+      .getByRole("button", { name: /Inspect citation 2: Workspace permissions/ })
+      .click();
+    await expect(
+      page.getByText("restricted to workspace owners", { exact: false }),
+    ).toBeVisible();
 
+    await page.getByRole("button", { name: "Undocumented question" }).click();
+    await expect(
+      page.getByText("Handoff routed to support@acme.example", {
+        exact: false,
+      }),
+    ).toBeVisible();
+
+    // Correction workflow stages
+    await page.getByRole("tab", { name: /03\s*Check & publish/ }).click();
+    await expect(
+      page.getByText("Corrected · Checked", { exact: false }),
+    ).toBeVisible();
+
+    // Evaluation human verdict & atomic publish / rollback
     await page
       .getByRole("button", { name: "Candidate better", exact: true })
       .click();
-    await expect(page.getByText("Selected: Candidate better.")).toBeVisible();
+    await expect(
+      page.getByText("Human verdict recorded: Candidate better."),
+    ).toBeVisible();
 
-    await page
-      .getByRole("button", { name: "Copy embed snippet" })
-      .click();
+    await page.getByRole("button", { name: "Publish Release 05" }).click();
+    await expect(
+      page.getByText("Release 05 published atomically", { exact: false }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Rollback to 04" }).click();
+    await expect(
+      page.getByText("Pointer rolled back to Release 04 instantaneously", {
+        exact: false,
+      }),
+    ).toBeVisible();
+
+    // Embed snippet copy & widget preview handoff
+    await page.getByRole("button", { name: "Copy embed snippet" }).click();
     await expect(
       page.getByRole("button", { name: "Embed snippet copied" }),
     ).toBeVisible();
 
-    const widgetQuestion = page.getByRole("textbox", { name: "Ask a question" });
-    await widgetQuestion.fill("How do I get human help?");
-    await page.getByRole("button", { name: "Ask widget" }).click();
+    const widgetInput = page.getByRole("textbox", {
+      name: "Ask the preview support widget a question",
+    });
+    await widgetInput.fill("Can you change my custom contract terms?");
+    await page.getByRole("button", { name: "Send preview question" }).click();
     await expect(
-      page.getByText("I’m not confident enough to answer that.", { exact: false }),
+      page.getByText("I didn't find an approved source covering that question", {
+        exact: false,
+      }),
     ).toBeVisible();
 
-    const improve = page.getByRole("button", {
-      name: "Improve this answer",
-      exact: true,
-    });
-    await improve.first().click();
-    await expect(page.getByText("Release 05 created")).toBeVisible();
-
+    // FAQ accordion
     const faqButton = page.getByRole("button", {
-      name: "Do I need to replace my helpdesk?",
+      name: "Do I need to replace my existing helpdesk?",
       exact: true,
     });
     await faqButton.click();
     await expect(faqButton).toHaveAttribute("aria-expanded", "true");
     await expect(
-      page.getByText("Unanswered questions can hand off the transcript", {
+      page.getByText("hands off the visitor's contact details", {
         exact: false,
       }),
     ).toBeVisible();
@@ -101,7 +139,7 @@ test.describe("marketing page", () => {
     if (isMobile) {
       await page.getByRole("button", { name: "Open navigation" }).click();
       await expect(
-        page.getByRole("navigation", { name: "Main navigation" }),
+        page.getByRole("navigation", { name: "Mobile navigation" }),
       ).toBeVisible();
       await expect(
         page.getByRole("button", { name: "Close navigation" }),
@@ -109,26 +147,25 @@ test.describe("marketing page", () => {
     }
   });
 
-  test("keeps hero cards inside intermediate desktop viewports", async ({
+  test("fits cleanly without horizontal overflow across responsive widths", async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "chromium-desktop", "desktop width matrix only");
+    test.skip(
+      testInfo.project.name !== "chromium-desktop",
+      "desktop width matrix only",
+    );
 
-    for (const width of [561, 850, 1051, 1200, 1366]) {
+    for (const width of [360, 390, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
-      const result = await page.evaluate(() => {
-        const root = document.documentElement;
-        const cards = [...document.querySelectorAll<HTMLElement>(".hero-card")];
-        return {
-          documentFits: root.scrollWidth <= root.clientWidth,
-          cardsFit: cards.every((card) => card.getBoundingClientRect().right <= root.clientWidth),
-        };
-      });
-      expect(result, `hero should fit at ${width}px`).toEqual({
-        documentFits: true,
-        cardsFit: true,
-      });
+      const documentFits = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      );
+      expect(documentFits, `landing page should fit cleanly at ${width}px`).toBe(
+        true,
+      );
     }
   });
 });

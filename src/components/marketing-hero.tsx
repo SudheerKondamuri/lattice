@@ -1,334 +1,110 @@
-import {
-  ArrowUpRight,
-  Check,
-  GitBranch,
-  MessageCircle,
-  RotateCcw,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { Badge, SourceIcon } from "./ui";
-import { Mark } from "./brand";
-
-function CardHeader({
-  eyebrow,
-  status,
-}: {
-  eyebrow: string;
-  status?: { label: string; tone: "green" | "amber" | "red" | "neutral" };
-}) {
-  return (
-    <div className="hero-card-header">
-      <span className="hero-card-label">{eyebrow}</span>
-      {status && <Badge tone={status.tone}>{status.label}</Badge>}
-    </div>
-  );
-}
-
-function EvidenceCard() {
-  return (
-    <article className="hero-card hero-card-evidence">
-      <div className="hero-card-header">
-        <span className="hero-card-label">Current turn / evidence</span>
-        <span className="hero-status-stage">
-          <Badge tone="red">Needs correction</Badge>
-          <Badge tone="green">Grounded</Badge>
-        </span>
-      </div>
-      <div className="hero-card-question">
-        <span className="hero-question-mark">?</span>
-        <p>Can I export on the Starter plan?</p>
-      </div>
-      <div className="hero-improve-slot">
-        <span className="hero-improve-action">
-          Improve this answer <ArrowUpRight size={13} />
-        </span>
-      </div>
-      <div className="hero-answer-state">
-        <div className="hero-answer hero-answer-wrong">
-          <div className="hero-answer-agent">
-            <span className="hero-mini-mark">
-              <Mark size={14} />
-            </span>
-            <span>Draft answer</span>
-          </div>
-          <p>No. Exports are available on the Growth plan.</p>
-        </div>
-        <div className="hero-answer hero-answer-correct">
-          <div className="hero-answer-agent">
-            <span className="hero-mini-mark">
-              <Mark size={14} />
-            </span>
-            <span>Support answer</span>
-          </div>
-          <p>
-            Yes. Starter includes <strong>1,000 rows per export.</strong> Open
-            Settings → Workspace → Export data.
-          </p>
-        </div>
-      </div>
-      <div className="hero-source-snippet">
-        <div className="hero-source-heading">
-          <span className="hero-source-icon">
-            <SourceIcon kind="website" size={14} />
-          </span>
-          <span>
-            <strong>Plans &amp; exports</strong>
-            <small>Source v04 · section 3</small>
-          </span>
-          <Search size={14} />
-        </div>
-        <p>
-          Starter includes <mark>1,000 rows per export.</mark>
-        </p>
-      </div>
-      <div className="hero-card-footer">
-        <span>
-          <ShieldCheck size={13} /> Evidence drawer open
-        </span>
-        <span>Source v04</span>
-      </div>
-    </article>
-  );
-}
-
-function ReleaseCard() {
-  return (
-    <article className="hero-card hero-card-release">
-      <CardHeader eyebrow="Release diff / next publish" />
-      <div className="release-state-viewport">
-        <div className="release-state release-state-draft">
-          <div className="release-state-heading">
-            <div className="release-card-title">
-              <GitBranch size={17} />
-              <strong>Release 04</strong>
-            </div>
-            <Badge tone="amber">Draft</Badge>
-          </div>
-          <div className="release-diff-list">
-            <div>
-              <span className="diff-add">+</span>
-              <span>Plans &amp; exports · v04</span>
-            </div>
-            <div>
-              <span className="diff-add">+</span>
-              <span>Starter limits · approved</span>
-            </div>
-            <div>
-              <span className="diff-remove">−</span>
-              <span>FAQ export answer · v02</span>
-            </div>
-          </div>
-          <div className="release-card-note">
-            <span className="hero-live-dot" />
-            Publication waits for your review.
-          </div>
-        </div>
-        <div className="release-state release-state-published">
-          <div className="release-state-heading">
-            <div className="release-card-title">
-              <Check size={17} />
-              <strong>Release 04</strong>
-            </div>
-            <Badge tone="green">Published</Badge>
-          </div>
-          <p className="release-published-copy">
-            Visitors now answer from the reviewed release.
-          </p>
-          <div className="release-card-note release-card-note-published">
-            <Check size={14} />
-            Pointer updated. History retained.
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function CheckCard() {
-  return (
-    <article className="hero-card hero-card-checks">
-      <CardHeader eyebrow="Regression checks" />
-      <div className="check-card-states">
-        <div className="check-card-state check-card-state-review">
-          <div className="check-state-heading">
-            <div className="check-card-title">
-              <span className="check-card-icon check-card-icon-review">
-                <MessageCircle size={15} />
-              </span>
-              <span>
-                <strong>Reviewing the answer</strong>
-                <small>Owner-approved cases</small>
-              </span>
-            </div>
-            <Badge tone="amber">Review</Badge>
-          </div>
-          <div className="check-list">
-            <div>
-              <MessageCircle size={13} />
-              <span>Export limits</span>
-              <b>REVIEW</b>
-            </div>
-            <div>
-              <MessageCircle size={13} />
-              <span>Refund window</span>
-              <b>REVIEW</b>
-            </div>
-            <div>
-              <MessageCircle size={13} />
-              <span>Unsupported question</span>
-              <b>HANDOFF</b>
-            </div>
-          </div>
-        </div>
-        <div className="check-card-state check-card-state-passed">
-          <div className="check-state-heading">
-            <div className="check-card-title">
-              <span className="check-card-icon">
-                <Check size={15} />
-              </span>
-              <span>
-                <strong>Regression checks passed</strong>
-                <small>Ready for publication</small>
-              </span>
-            </div>
-            <Badge tone="green">Passed</Badge>
-          </div>
-          <div className="check-list">
-            <div>
-              <Check size={13} />
-              <span>Export limits</span>
-              <b>PASS</b>
-            </div>
-            <div>
-              <Check size={13} />
-              <span>Refund window</span>
-              <b>PASS</b>
-            </div>
-            <div>
-              <Check size={13} />
-              <span>Unsupported question</span>
-              <b>HANDOFF</b>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function WidgetCard() {
-  return (
-    <article className="hero-card hero-card-widget">
-      <div className="hero-card-header">
-        <span className="hero-card-label">Public widget / preview</span>
-        <span className="widget-status-stage" aria-label="Widget release state">
-          <Badge tone="amber">draft</Badge>
-          <Badge tone="green">published</Badge>
-        </span>
-      </div>
-      <div className="widget-card-topline">
-        <span className="hero-widget-avatar">
-          <Mark size={15} />
-        </span>
-        <span>
-          <strong>Lattice support</strong>
-          <small>Grounded in your knowledge</small>
-        </span>
-        <span className="hero-online-dot" />
-      </div>
-      <div className="widget-message widget-message-user">
-        Can I export on Starter?
-      </div>
-      <div className="widget-answer-stage">
-        <div className="widget-message widget-message-agent widget-message-agent-wrong">
-          <p>No. Exports are available on the Growth plan.</p>
-        </div>
-        <div className="widget-message widget-message-agent widget-message-agent-correct">
-          <p>Yes — Starter includes 1,000 rows per export.</p>
-          <span className="widget-citation">
-            <span>[01]</span> Plans &amp; exports <ArrowUpRight size={11} />
-          </span>
-        </div>
-      </div>
-      <div className="widget-card-footer">
-        <span>Ask a question</span>
-        <ArrowUpRight size={13} />
-      </div>
-    </article>
-  );
-}
-
-function RollbackCard() {
-  return (
-    <article className="hero-card hero-card-rollback">
-      <CardHeader
-        eyebrow="Rollback / release 03"
-        status={{ label: "review", tone: "red" }}
-      />
-      <div className="rollback-card-icon">
-        <RotateCcw size={17} />
-      </div>
-      <strong>Keep the current visitor release?</strong>
-      <p>Rollback changes the pointer. Deleted knowledge stays ineligible.</p>
-      <div className="rollback-card-footer">
-        <span>Review rollback</span>
-        <ArrowUpRight size={13} />
-      </div>
-    </article>
-  );
-}
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import heroSculpture from "@/assets/images/lattice_sculpture_hero_1795936524464.jpg";
 
 export function MarketingHero() {
+  const prefersReducedMotion = useReducedMotion();
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      x: Number((nx * 10).toFixed(2)),
+      y: Number((ny * 10).toFixed(2)),
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
-    <section className="hero">
-      <div className="hero-inner section-container">
-        <div className="hero-copy">
-          <h1>
-            <span>Support that</span>
-            <span>shows its</span>
-            <span>work.</span>
+    <section
+      aria-labelledby="hero-heading"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative mx-auto max-w-[1240px] px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-14 lg:pb-32 lg:pt-16"
+    >
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        {/* Left editorial column */}
+        <div className="lg:col-span-6 xl:col-span-6">
+          <h1
+            id="hero-heading"
+            className="font-editorial text-[clamp(3.4rem,6.7vw,6.4rem)] leading-[0.94] tracking-[-0.025em] text-[#F2F1ED]"
+          >
+            Every answer.
+            <br />
+            Accounted for.
           </h1>
-          <p>
-            Import the knowledge you trust. Inspect every passage. Test the
-            change before customers see it.
+
+          <p className="mt-7 max-w-[33rem] text-[17px] leading-[1.62] tracking-[-0.005em] text-[#A1A1A1] sm:text-[18.5px]">
+            Build AI customer support grounded in your knowledge. Inspect the
+            evidence, correct wrong answers, and test changes before they go
+            live.
           </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/app">
-              Open workspace <ArrowUpRight size={17} />
+
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <Link href="/auth/sign-up" className="lattice-btn-primary">
+              <span>Get started</span>
+              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </Link>
-            <a className="quiet-link" href="#workflow">
-              See the workflow
+            <a href="#workflow" className="lattice-btn-secondary">
+              Explore the workflow
             </a>
           </div>
+
+          <div className="mt-14 border-t border-[#1D1D1D] pt-5">
+            <ul
+              aria-label="Lattice workflow stages"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11.5px] tracking-[0.06em] text-[#777777]"
+            >
+              {["IMPORT", "INSPECT", "ANSWER", "CORRECT", "CHECK", "PUBLISH"].map(
+                (stage) => (
+                  <li key={stage}>{stage}</li>
+                ),
+              )}
+            </ul>
+          </div>
         </div>
-        <div
-          className="hero-cluster-stage"
-          aria-label="Illustrative Lattice product states"
-        >
-          <div className="hero-cluster">
-            <div className="hero-cluster-backdrop" aria-hidden="true">
-              <div className="hero-backdrop-line hero-backdrop-line-one" />
-              <div className="hero-backdrop-line hero-backdrop-line-two" />
+
+        {/* Right signature 3D lattice sculpture */}
+        <div className="relative flex items-center justify-center mix-blend-lighten lg:col-span-6 lg:justify-end xl:col-span-6">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              x: prefersReducedMotion ? 0 : tilt.x,
+              y: prefersReducedMotion ? 0 : tilt.y,
+            }}
+            transition={{
+              opacity: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+              x: { type: "spring", stiffness: 120, damping: 24 },
+              y: { type: "spring", stiffness: 120, damping: 24 },
+            }}
+            className="relative aspect-square w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[540px]"
+          >
+            <div className="lattice-hero-sculpture-mask relative h-full w-full">
+              <Image
+                src={heroSculpture}
+                alt="Interlocking dark brushed titanium and smoked glass three-dimensional lattice sculpture representing connected knowledge and evidence"
+                fill
+                priority
+                sizes="(max-width: 640px) 380px, (max-width: 1024px) 460px, 540px"
+                referrerPolicy="no-referrer"
+                className="object-contain select-none"
+              />
             </div>
-            <EvidenceCard />
-            <ReleaseCard />
-            <CheckCard />
-            <WidgetCard />
-            <RollbackCard />
-          </div>
-          <div className="hero-cluster-caption">
-            <span className="hero-cluster-caption-label">
-              <Mark size={17} /> Illustrative workspace states
-            </span>
-            <ol className="hero-step-indicator" aria-label="Support correction workflow">
-              <li>Wrong answer</li>
-              <li>Fix</li>
-              <li>Check</li>
-              <li>Publish</li>
-            </ol>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

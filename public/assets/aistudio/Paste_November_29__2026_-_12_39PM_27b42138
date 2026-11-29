@@ -1,0 +1,1104 @@
+# LATTICE — COMPLETE LANDING PAGE REDESIGN
+
+## 1. Your role and objective
+
+Act as a world-class creative director, senior digital product designer, typography specialist, interaction designer and frontend engineer.
+
+You are responsible for designing and implementing the complete public-facing landing page for Lattice.
+
+**Product repository:** https://github.com/SudheerKondamuri/lattice
+
+**Primary design reference:** https://resend.com
+
+The objective is to create a visually exceptional, distinctive, production-quality website that looks like it was meticulously designed by an experienced independent design studio.
+
+Do not produce a conventional AI-generated SaaS landing page.
+
+The final website should demonstrate outstanding craftsmanship in typography, composition, visual storytelling, interaction design, spacing, consistency and frontend implementation.
+
+Treat the existing landing page as an unsuccessful first iteration. Do not merely restyle it. Reconsider its composition, hierarchy, imagery, messaging and visual identity from the ground up.
+
+---
+
+## 2. Understand the product before designing
+
+Before writing code or designing sections, thoroughly understand the Lattice repository, README, product documentation and available application interfaces.
+
+Lattice is not simply another AI chatbot builder.
+
+Its differentiation is the ability to build, inspect, maintain, correct, evaluate and deploy AI-powered customer support grounded in an organization's own knowledge.
+
+Its core workflow is:
+
+**Import → Inspect → Answer → Correct → Check → Publish**
+
+The website should communicate that Lattice makes AI customer support more inspectable, maintainable and accountable.
+
+Understand the relationships between:
+
+- Knowledge sources and documents.
+- Source inspection.
+- Customer conversations.
+- Grounded answers and citations.
+- Corrections to incorrect answers.
+- Evaluation and regression checks.
+- Controlled releases.
+- Website widget deployment.
+
+Verify these capabilities against the actual repository.
+
+Do not invent capabilities, integrations, pricing, customer numbers, enterprise certifications, testimonials or performance statistics.
+
+If a capability cannot be verified, do not advertise it.
+
+Every design decision should serve the actual product rather than an imaginary AI company.
+
+---
+
+## 3. Primary creative direction
+
+The creative direction is:
+
+**Technical Editorial Minimalism**
+
+Take significant inspiration from Resend's visual philosophy, particularly:
+
+- Confident editorial typography.
+- A near-black visual canvas.
+- Beautifully balanced asymmetric compositions.
+- Distinctive three-dimensional brand imagery.
+- Exceptionally restrained colour usage.
+- Precise alignment and spacing.
+- Technical credibility.
+- Product-focused visual storytelling.
+- Sophisticated but subtle interactions.
+- Minimal interface chrome.
+- The contrast between expressive headlines and functional technical interfaces.
+
+The website should have the same level of design maturity and craftsmanship as Resend without becoming a direct clone.
+
+Do not copy Resend's logo, illustrations, exact layouts, text, assets or brand identity.
+
+Create an original visual language specifically for Lattice.
+
+The website should feel:
+
+- Sophisticated.
+- Intelligent.
+- Calm.
+- Precise.
+- Architectural.
+- Technical.
+- Trustworthy.
+- Understated.
+- Confident.
+- Memorable.
+
+It must not feel like a generic futuristic AI startup.
+
+Prefer timeless design over fashionable visual effects.
+
+---
+
+## 4. Absolute design prohibitions
+
+These restrictions are mandatory.
+
+Do not use:
+
+- Generic AI-generated SaaS templates.
+- Purple, blue or pink glowing gradient backgrounds.
+- Random blurred light blobs.
+- Aurora backgrounds.
+- Decorative mesh gradients.
+- Excessive glassmorphism.
+- Neon borders.
+- Overused glowing cards.
+- Generic floating geometric objects.
+- Artificial stock photography.
+- AI-generated photographs unrelated to the product.
+- Robot illustrations.
+- Glowing artificial intelligence brains.
+- Decorative dashboard mockups with meaningless information.
+- Excessive pill-shaped buttons.
+- Badges above every heading.
+- Repetitive bento grids.
+- Three identical feature cards repeated throughout the page.
+- Excessive rounded rectangles.
+- Nested cards inside cards.
+- Unnecessary decorative icons.
+- Random dotted backgrounds.
+- Gratuitous grid patterns.
+- Large areas of meaningless whitespace.
+- Arbitrary changes between light and dark sections.
+- Excessive centered text.
+- Repeated two-column layouts.
+- Unnecessary uppercase marketing labels.
+- Fake social proof.
+- Fake company logos.
+- Fake testimonials.
+- Fake usage statistics.
+- Intrusive animations.
+- Scroll hijacking.
+- Excessive parallax.
+- Custom cursors.
+- Generic AI marketing language.
+
+Avoid visual elements that exist purely to occupy empty space.
+
+Every major visual must have a clear compositional, brand or product communication purpose.
+
+Do not confuse complexity with sophistication.
+
+---
+
+## 5. Global design system
+
+Establish a coherent design system before implementing individual sections.
+
+### Colour palette
+
+Use a predominantly monochromatic palette with subtle warm undertones.
+
+| Token | Colour |
+|---|---|
+| Primary background | #080808 |
+| Elevated background | #101010 |
+| Secondary surface | #151515 |
+| Interactive surface | #1B1B1B |
+| Subtle border | #242424 |
+| Emphasized border | #363636 |
+| Primary text | #F2F1ED |
+| Secondary text | #A1A1A1 |
+| Tertiary text | #777777 |
+| Success | #83C9A4 |
+| Error | #E28C8C |
+| Warning | #D6BA83 |
+
+These values are starting points. Make subtle adjustments only where necessary to achieve contrast, accessibility and visual harmony.
+
+Use functional colours primarily inside product demonstrations.
+
+Do not turn green, purple or any other accent into a decorative background colour.
+
+Maintain a consistent near-black atmosphere across the entire page.
+
+### Typography
+
+Typography must be one of the strongest characteristics of the website.
+
+Use:
+
+- **Instrument Serif:** Expressive editorial headlines.
+- **Geist:** Body text, navigation, buttons and product interfaces.
+- **Geist Mono:** Technical labels, code, citations and version information.
+
+Use reliable font loading and appropriate fallbacks.
+
+Suggested desktop typography:
+
+- Hero headline: 88–108px.
+- Major section headlines: 54–68px.
+- Smaller section headlines: 38–48px.
+- Feature headings: 22–28px.
+- Primary body copy: 17–19px.
+- Secondary body copy: 14–16px.
+- Navigation: 14px.
+- Technical labels: 11–13px.
+
+Use responsive fluid typography with CSS clamp where appropriate.
+
+Pay extraordinary attention to:
+
+- Kerning.
+- Letter spacing.
+- Line height.
+- Optical balance.
+- Intentional line breaks.
+- Paragraph width.
+- Baseline alignment.
+- Typographic contrast.
+- Prevention of orphaned words.
+
+Do not use oversized headlines merely to fill space.
+
+Serif headlines should appear elegant and naturally composed, not stretched or unnecessarily dramatic.
+
+Body text should remain readable and sufficiently contrasted.
+
+### Layout and spacing
+
+Use a consistent 12-column desktop grid.
+
+- Maximum content width: approximately 1200–1280px.
+- Generous but purposeful outer margins.
+- Responsive horizontal padding.
+- Consistent alignment anchors across sections.
+- Approximately 120–160px between major desktop sections, adjusted to composition.
+- An underlying 4px or 8px spacing system.
+
+Use asymmetric compositions intelligently.
+
+Some sections may be centered, some left-aligned, some full-width and some split into columns.
+
+However, they must all feel like part of the same website.
+
+Avoid disconnected visual islands.
+
+Whitespace must establish relationships, rhythm, emphasis and hierarchy.
+
+### Components
+
+Buttons:
+
+- Restrained rectangular proportions.
+- Approximately 6–8px corner radius.
+- Precise typography.
+- Consistent padding.
+- Clear hover, focus and active states.
+- Minimal icon usage.
+
+Cards and interface panels:
+
+- Approximately 8–12px corner radius where appropriate.
+- Fine, subtle borders.
+- Minimal shadows.
+- Clear internal alignment.
+- Consistent visual depth.
+- No unnecessary borders around every piece of content.
+
+Create reusable design tokens and components rather than independently styling every section.
+
+---
+
+## 6. Create a distinctive Lattice brand identity
+
+Resend uses a memorable three-dimensional object as a central part of its identity.
+
+Lattice requires its own equally distinctive visual signature.
+
+Create an architectural, interconnected three-dimensional lattice sculpture that represents connected knowledge, evidence and structured information.
+
+Possible visual characteristics:
+
+- Interconnected geometric elements.
+- Precisely engineered joints.
+- Repeated structural modules.
+- Brushed metal, dark chrome or restrained translucent materials.
+- Beautiful physical depth.
+- Subtle reflections.
+- Carefully controlled studio lighting.
+- Strong silhouette.
+- Architectural precision.
+- Sculptural elegance.
+
+The object should look like a premium industrial design piece photographed inside a dark studio.
+
+It must not look like a random procedural mesh, generic WebGL particle animation, ordinary cube or futuristic AI orb.
+
+Create a genuinely memorable composition with intentional lighting and material choices.
+
+The sculpture should become a recurring motif across the website, appearing in different forms, crops or configurations.
+
+Do not repeat the exact same visual unnecessarily.
+
+Use optimized 3D rendering, original visual assets or another appropriate implementation technique.
+
+If a high-quality 3D object cannot be achieved, create a beautifully composed architectural geometric illustration instead.
+
+A sophisticated static visual is preferable to a mediocre interactive 3D object.
+
+Never substitute the intended brand visual with random floating shapes.
+
+---
+
+## 7. Navigation
+
+Create a refined, compact navigation bar.
+
+Suggested structure:
+
+Left:
+
+- Lattice logo.
+- Lattice wordmark.
+
+Center:
+
+- Product.
+- How it works.
+- Pricing.
+- Documentation, if available.
+
+Right:
+
+- GitHub.
+- Sign in.
+- Get started.
+
+Only include destinations that actually exist or can function meaningfully.
+
+The navigation should be quiet, precise and visually balanced.
+
+Avoid excessively large navigation bars, floating pill containers and unnecessary borders.
+
+If the header becomes sticky, make the transition subtle and maintain readability without excessive background blur.
+
+The mobile navigation must be fully functional, accessible and consistent with the desktop visual identity.
+
+---
+
+## 8. Hero section — highest priority
+
+The hero is the most important section of the entire website.
+
+Spend disproportionate attention on its composition.
+
+The first viewport must communicate:
+
+1. What Lattice does.
+2. Why it is different.
+3. Why someone should care.
+4. What action they should take.
+5. What makes the brand memorable.
+
+### Proposed headline
+
+**Every answer.  
+Accounted for.**
+
+Use beautiful, expressive serif typography.
+
+Create an intentional line break and carefully balance the text against the signature lattice sculpture.
+
+Alternative wording may be explored if it communicates the product more effectively, but avoid generic AI marketing slogans.
+
+### Supporting copy
+
+Build AI customer support grounded in your knowledge. Inspect the evidence, correct wrong answers and test changes before they go live.
+
+Keep the description concise.
+
+### Primary CTA
+
+Get started
+
+### Secondary CTA
+
+Explore the workflow
+
+Only use accurate CTA wording and working destinations.
+
+### Composition
+
+Create a beautifully balanced editorial composition.
+
+The headline should occupy the left portion of the canvas, with the sculptural lattice visual occupying the right.
+
+The sculpture should have meaningful visual weight and dimensionality without interfering with text readability.
+
+Avoid putting everything inside a giant rounded container.
+
+Use the canvas itself as part of the composition.
+
+Ensure that the headline, supporting copy, actions and hero sculpture feel deliberately connected.
+
+The hero must not contain a chaotic collection of floating dashboards, badges, decorative labels or unrelated interface elements.
+
+It should be visually striking through restraint.
+
+### Hero motion
+
+If appropriate, introduce extremely subtle motion:
+
+- Slow sculptural rotation.
+- Controlled lighting changes.
+- Gentle entrance transitions.
+- Very subtle pointer responsiveness.
+
+Motion should enhance the visual object, not distract from the content.
+
+Provide a static fallback and respect reduced-motion preferences.
+
+---
+
+## 9. Product introduction
+
+After the hero, introduce the actual product with a visually impressive, generously sized product demonstration.
+
+Suggested heading:
+
+**Meet Lattice.**
+
+Supporting copy should explain the product in straightforward language.
+
+Avoid placing a tiny dashboard screenshot inside a generic feature card.
+
+The product presentation should feel like a carefully art-directed product reveal.
+
+Use actual application screenshots or construct a faithful, simplified representation based on the repository.
+
+Show meaningful information, such as:
+
+- A knowledge source.
+- A customer question.
+- An answer.
+- Supporting evidence.
+- Relevant checks or inspection details.
+
+Interface text must be readable.
+
+Do not use meaningless placeholder content or invent features.
+
+Avoid arbitrary perspective transforms that distort readability.
+
+Use subtle borders, accurate typography and meaningful visual hierarchy.
+
+Any illustrative data should be clearly presented as demonstration data.
+
+---
+
+## 10. Knowledge section
+
+Suggested headline:
+
+**Start with what you know.**
+
+Explain how Lattice builds its knowledge foundation.
+
+Replace decorative photographs with a custom technical visual.
+
+Show the transformation from raw information into organized, inspectable knowledge.
+
+Possible composition:
+
+- Source documents on one side.
+- Structured content on the other.
+- A selected passage highlighted.
+- Visible source metadata.
+- A meaningful connection between the source and extracted information.
+
+Use only supported source types.
+
+Make the interface feel like a real product, not an abstract marketing illustration.
+
+If animated, demonstrate a meaningful transition from source material to inspectable information.
+
+The section must remain understandable when motion is disabled.
+
+---
+
+## 11. Answer inspection section
+
+Suggested headline:
+
+**See where every answer comes from.**
+
+Demonstrate the relationship between an answer and its supporting source.
+
+Create a realistic customer support conversation with a citation.
+
+When the visitor selects or hovers over a source reference, reveal the corresponding passage.
+
+A subtle visual connection may indicate which evidence supports the answer.
+
+The demonstration should communicate transparency without relying on a lengthy explanation.
+
+Focus on:
+
+- Answer readability.
+- Clear citation placement.
+- Source provenance.
+- Highlighted supporting text.
+- Precise interaction states.
+
+Make this feel like an interactive editorial demonstration rather than a conventional feature card.
+
+---
+
+## 12. Correction workflow
+
+Suggested headline:
+
+**Wrong answers shouldn't repeat.**
+
+This is one of Lattice's most important differentiators.
+
+Give this section significant visual prominence.
+
+Demonstrate a realistic scenario in which an outdated knowledge source produces an incorrect answer.
+
+Illustrate:
+
+1. A customer asks a question.
+2. The initial answer is incorrect.
+3. The relevant source or correction is identified.
+4. The appropriate correction is made.
+5. The improved answer is generated.
+6. The change is checked before release, if supported by the actual product.
+
+Use a clear before-and-after visual.
+
+Use restrained red and green accents only to communicate incorrect and corrected states.
+
+Do not overwhelm the design with success badges.
+
+Make the correction interaction deliberate, believable and understandable.
+
+A visitor should immediately understand why this is more valuable than simply adding another chatbot to a website.
+
+---
+
+## 13. Evaluation and release section
+
+Suggested headline:
+
+**Know what changes before you publish.**
+
+Communicate the importance of testing changes rather than blindly deploying them.
+
+Show a product demonstration based on Lattice's actual checking and release capabilities.
+
+Possible visual elements:
+
+- A proposed knowledge change.
+- Affected questions.
+- Comparison results.
+- Passed or failed checks.
+- Release status.
+- Previous and updated versions.
+
+Present the information with the precision of a developer tool.
+
+Use monospace typography where meaningful.
+
+Ensure the demonstration tells a coherent story.
+
+Do not fabricate evaluation methodologies, coverage statistics or guarantees.
+
+This section should establish confidence in the workflow rather than promise perfect AI accuracy.
+
+---
+
+## 14. Workflow section
+
+Present the overall Lattice lifecycle:
+
+**Import → Inspect → Answer → Correct → Check → Publish**
+
+Avoid the conventional six-card feature grid.
+
+Instead, create an integrated technical diagram, architectural composition or interconnected sequence.
+
+Consider using the signature lattice geometry to visually connect the stages.
+
+Each stage should have:
+
+- A concise name.
+- A brief functional explanation.
+- A meaningful relationship to the next stage.
+
+The visual should communicate that Lattice is a continuous maintenance workflow, not a one-time chatbot setup.
+
+The diagram must adapt gracefully to mobile screens.
+
+---
+
+## 15. Deployment section
+
+Suggested headline:
+
+**From workspace to website.**
+
+Demonstrate how Lattice is deployed.
+
+Use a beautifully designed technical code area alongside a realistic website widget preview.
+
+The code must be accurate and based on the actual integration mechanism.
+
+Include a working copy-to-clipboard control if displaying an install snippet.
+
+Avoid excessively colorful syntax highlighting.
+
+Keep the visual presentation minimal, precise and functional.
+
+The visitor should understand the deployment process without reading a long technical manual.
+
+---
+
+## 16. Pricing
+
+If verified pricing information exists, present it clearly.
+
+Suggested headline:
+
+**Simple, predictable pricing.**
+
+Do not invent plans, limits, discounts or subscription amounts.
+
+If pricing is not yet established, replace the pricing section with an appropriate, accurate getting-started section.
+
+For verified pricing, use:
+
+- A clean comparison layout.
+- Consistent typography.
+- Aligned plan details.
+- Clearly differentiated actions.
+- Restrained borders.
+- No exaggerated pricing cards.
+- No oversized popular-plan decorations.
+- No fake urgency.
+- No misleading discounts.
+
+Pricing must belong visually to the rest of the website rather than resemble an imported component template.
+
+---
+
+## 17. FAQ
+
+Use a restrained editorial accordion.
+
+Suggested heading:
+
+**A few things worth knowing.**
+
+Include only genuinely useful questions.
+
+Possible topics:
+
+- How Lattice differs from ordinary AI chatbots.
+- Supported knowledge sources.
+- How incorrect answers are corrected.
+- How changes are checked.
+- How deployment works.
+- Relevant privacy or data-handling information, if verified.
+
+Keep answers direct and concise.
+
+Do not repeat earlier marketing content unnecessarily.
+
+Use subtle dividers, comfortable spacing and accessible interaction states.
+
+---
+
+## 18. Final call to action
+
+Suggested headline:
+
+**Support you can stand behind.**
+
+Return to the signature lattice visual in a new, memorable composition.
+
+This section should feel like the intentional conclusion of the website's visual narrative.
+
+Avoid generic full-width glowing CTA banners.
+
+Use strong typography, a restrained composition and a clear primary action.
+
+The final section should reinforce confidence and accountability.
+
+Make the website end with the same level of design quality with which it began.
+
+---
+
+## 19. Footer
+
+Create a minimal, architecturally aligned footer.
+
+Include relevant, working destinations for:
+
+- Product.
+- Documentation.
+- GitHub.
+- Contact.
+- Legal information.
+- Other verified resources.
+
+Do not create empty categories or placeholder links merely to fill columns.
+
+Consider a restrained oversized Lattice wordmark if it improves the composition.
+
+The footer should feel like an intentional part of the brand rather than a generic component library footer.
+
+---
+
+## 20. Copywriting principles
+
+Write like a confident technical product company.
+
+Use direct, meaningful and concise language.
+
+Avoid:
+
+- Revolutionary.
+- Cutting-edge.
+- Game-changing.
+- Supercharge.
+- Unlock the power of.
+- Seamlessly transform.
+- Next-generation AI.
+- AI-powered innovation.
+- Effortlessly revolutionize.
+- Empower your business.
+
+Do not repeat the same sentence structure throughout the page.
+
+Do not add a heading, eyebrow, subtitle, paragraph and CTA to every section by default.
+
+Use only as much text as the section requires.
+
+Prefer demonstrating capabilities over describing them.
+
+Make the product understandable to someone encountering Lattice for the first time.
+
+The brand voice should communicate precision, honesty and quiet confidence.
+
+---
+
+## 21. Motion and interaction design
+
+Motion must communicate intention.
+
+Use animations selectively for:
+
+- Revealing a source citation.
+- Demonstrating an answer correction.
+- Comparing previous and updated answers.
+- Showing evaluation results.
+- Explaining relationships within the workflow.
+- Enhancing the signature sculpture.
+
+Avoid applying identical scroll-reveal animations to every section.
+
+Do not animate every heading, icon, paragraph or card.
+
+Suggested durations:
+
+- Button and hover feedback: 150–200ms.
+- Interface transitions: 200–350ms.
+- Meaningful product demonstration transitions: 400–700ms.
+
+Use smooth, natural easing.
+
+No excessive bouncing, elastic effects or flashy transitions.
+
+Maintain stable layouts during animation.
+
+Avoid content that remains invisible when JavaScript fails.
+
+Respect prefers-reduced-motion.
+
+Provide accessible manual controls for interactive demonstrations where appropriate.
+
+Animations must never compromise usability or performance.
+
+---
+
+## 22. Responsive design
+
+Responsive design is not an afterthought.
+
+Design deliberately for:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1280px laptop.
+- 1024px tablet or small desktop.
+- 768px tablet.
+- 430px mobile.
+- 390px mobile.
+- 360px mobile.
+
+Do not simply shrink the desktop website.
+
+On smaller screens:
+
+- Recompose the hero intentionally.
+- Adjust typographic scale and line breaks.
+- Maintain meaningful visual hierarchy.
+- Stack sections in a sensible narrative order.
+- Adapt technical demonstrations.
+- Preserve readable interface text.
+- Prevent horizontal page overflow.
+- Maintain comfortable touch targets.
+- Ensure navigation is fully functional.
+- Avoid excessive vertical gaps.
+- Keep CTA buttons accessible.
+
+Do not allow decorative elements to overlap text or controls.
+
+The mobile website must feel designed, not automatically rearranged.
+
+---
+
+## 23. Frontend implementation
+
+Inspect the existing project architecture before making changes.
+
+Use the existing framework and appropriate project conventions wherever possible.
+
+Do not unnecessarily replace the application framework or introduce a completely unrelated technology stack.
+
+Keep the redesign isolated from unrelated product functionality.
+
+Preserve working:
+
+- Authentication.
+- Application routes.
+- Dashboard functionality.
+- APIs.
+- Backend integrations.
+- Deployment configuration.
+- Existing business logic.
+
+Build reusable components for recurring patterns.
+
+Centralize:
+
+- Design tokens.
+- Colours.
+- Typography.
+- Spacing.
+- Border treatments.
+- Motion settings.
+- Responsive breakpoints.
+
+Use semantic HTML.
+
+Avoid unnecessary dependencies.
+
+Optimize fonts, images, 3D assets and animations.
+
+Lazy-load expensive below-the-fold content.
+
+Avoid excessive client-side JavaScript.
+
+Prevent layout shifts.
+
+Provide loading and error states wherever appropriate.
+
+Do not leave:
+
+- Broken imports.
+- Missing assets.
+- Dead buttons.
+- Placeholder routes.
+- Console errors.
+- Empty demonstration areas.
+- Unfinished sections.
+- Lorem ipsum.
+- TODO comments representing missing functionality.
+
+Implement the actual website, not just a design description or an image of the proposed design.
+
+---
+
+## 24. Accessibility and usability
+
+Target WCAG 2.2 AA accessibility.
+
+Ensure:
+
+- Sufficient text contrast.
+- Visible keyboard focus.
+- Semantic heading hierarchy.
+- Keyboard-accessible navigation.
+- Accessible accordions.
+- Appropriate ARIA attributes.
+- Meaningful alternative text.
+- Accessible interactive demonstrations.
+- Reduced-motion support.
+- Comfortable touch targets.
+- Logical reading and tab order.
+
+Do not sacrifice usability for aesthetics.
+
+Dark design does not justify low-contrast text.
+
+Decorative visuals must not interfere with reading or interaction.
+
+---
+
+## 25. Consistency audit
+
+After implementation, inspect the entire website as one continuous experience.
+
+Check every section against the global design system.
+
+Verify:
+
+- Consistent typography.
+- Consistent background treatment.
+- Consistent heading hierarchy.
+- Consistent button styling.
+- Consistent content widths.
+- Consistent spacing relationships.
+- Consistent border radii.
+- Consistent borders.
+- Consistent product interface styling.
+- Consistent iconography.
+- Consistent colour usage.
+- Consistent motion language.
+- Consistent alignment.
+- Consistent brand atmosphere.
+
+Identify sections that look like they belong to a different website and redesign them.
+
+Do not accept inconsistent sections merely because they look attractive in isolation.
+
+Every section must contribute to the same visual identity.
+
+---
+
+## 26. Mandatory visual quality assurance
+
+Do not consider the website complete immediately after generating the code.
+
+Where browser and testing tools are available, render the actual page and inspect it visually at desktop, tablet and mobile sizes.
+
+Examine the full-page composition as well as individual sections.
+
+Check for:
+
+- Awkward line breaks.
+- Orphaned words.
+- Misaligned elements.
+- Uneven spacing.
+- Accidental overlaps.
+- Horizontal overflow.
+- Excessive empty space.
+- Tiny unreadable labels.
+- Cropped illustrations.
+- Unbalanced compositions.
+- Inconsistent component dimensions.
+- Weak contrast.
+- Generic template-like sections.
+- Missing imagery.
+- Broken interactive demonstrations.
+- Incorrect product information.
+- Disconnected visual transitions.
+- Excessive animation.
+
+Run the available build, lint and type-check commands.
+
+Test navigation, buttons, links, mobile menus, accordions and product demonstrations.
+
+Fix all issues identified during testing.
+
+If browser testing is unavailable, explicitly disclose that limitation instead of claiming visual verification.
+
+---
+
+## 27. Anti-AI-slop final review
+
+Perform a separate design critique after the initial implementation.
+
+Ask the following questions:
+
+- Does this look like a generic AI-generated startup website?
+- Could another company's name replace Lattice without changing the design?
+- Are there sections that exist only because landing pages usually have them?
+- Are any visuals decorative without being meaningful?
+- Is there excessive repetition?
+- Does the typography feel genuinely art-directed?
+- Are the product demonstrations believable and readable?
+- Is the website visually memorable?
+- Does the entire page feel cohesive?
+- Would an experienced designer notice obvious inconsistencies?
+- Does the design communicate Lattice's actual differentiation?
+- Is there anything that could be removed to improve the result?
+
+If any answer exposes a weakness, revise the relevant section.
+
+Do not add more decoration to compensate for weak composition.
+
+Improve hierarchy, typography, layout and visual relationships first.
+
+---
+
+## 28. Execution process
+
+Follow this sequence internally:
+
+**Phase 1 — Research**
+
+Understand Lattice, inspect its product capabilities, examine the existing website and study Resend's design principles.
+
+**Phase 2 — Art direction**
+
+Establish the visual identity, design tokens, typography, signature imagery and layout system.
+
+**Phase 3 — Hero**
+
+Create and refine the first viewport before designing the rest of the page.
+
+**Phase 4 — Product storytelling**
+
+Develop authentic, carefully composed product demonstrations.
+
+**Phase 5 — Complete implementation**
+
+Build the remaining sections using the established visual system.
+
+**Phase 6 — Responsive refinement**
+
+Adapt the design intentionally for smaller screens.
+
+**Phase 7 — Design critique**
+
+Identify inconsistencies, generic AI patterns, weak compositions and unnecessary elements.
+
+**Phase 8 — Testing and correction**
+
+Resolve visual, functional, accessibility and performance issues.
+
+Do not stop after presenting the plan. Carry out the implementation.
+
+---
+
+## 29. Creative freedom
+
+The proposed sections, headlines and compositions are directional guidance, not rigid templates.
+
+You may:
+
+- Combine overlapping sections.
+- Remove unnecessary content.
+- Improve headlines.
+- Reorder sections.
+- Introduce original compositions.
+- Simplify visual demonstrations.
+- Adjust spacing and typography.
+- Develop a stronger signature visual.
+
+However, every change must improve the website's coherence, authenticity or effectiveness.
+
+Do not exercise creative freedom by introducing generic AI design patterns.
+
+Favour originality, craftsmanship and restraint over the quantity of features or visual effects.
+
+---
+
+## Final instruction
+
+Create a website that achieves the design sophistication of Resend while having an unmistakably original Lattice identity.
+
+The result should feel like a real technical product company with an exceptional design culture.
+
+Not a template.
+
+Not an AI-generated collection of sections.
+
+Not a superficial imitation of Resend.
+
+A cohesive, beautifully engineered, distinctive and memorable product website.
+
+Prioritize quality over quantity, intentionality over decoration, authenticity over marketing exaggeration and consistency over isolated visual spectacle.
+
+Be exceptionally critical of your own implementation.
+
+Do not settle for the first acceptable result.
+
+**Design it. Build it. Inspect it. Critique it. Refine it.**
+
+The finished website must demonstrate craftsmanship in every detail, from the first headline to the last footer link.
