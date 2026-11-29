@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw, Check } from "lucide-react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import {
   applyReleaseAction,
-  CORRECTION_STAGES,
   EVALUATION_CASES,
   formatVerdictStatus,
-  type CorrectionStageId,
   type HumanVerdict,
   type ReleaseState,
 } from "@/components/landing/data";
@@ -19,7 +17,7 @@ const VERDICT_OPTIONS: HumanVerdict[] = [
 ];
 
 export function CorrectionAndEvaluationSections() {
-  const [stageId, setStageId] = useState<CorrectionStageId>("outdated");
+  const [corrected, setCorrected] = useState(true);
   const [verdicts, setVerdicts] = useState<Record<string, HumanVerdict>>({});
   const [selectedCaseId, setSelectedCaseId] = useState<string>(
     EVALUATION_CASES[0].id,
@@ -27,13 +25,8 @@ export function CorrectionAndEvaluationSections() {
   const [releaseState, setReleaseState] = useState<ReleaseState>({
     liveRelease: "04",
     candidateVersion: "05",
-    lastActionNote:
-      "Release 04 is currently live. Candidate Release 05 is staged for review.",
+    lastActionNote: "Release 04 live · Release 05 staged for review.",
   });
-
-  const activeStage =
-    CORRECTION_STAGES.find((item) => item.id === stageId) ??
-    CORRECTION_STAGES[0];
 
   const activeCase =
     EVALUATION_CASES.find((item) => item.id === selectedCaseId) ??
@@ -45,404 +38,294 @@ export function CorrectionAndEvaluationSections() {
 
   return (
     <>
-      {/* Section 12: Prominent correction workflow */}
+      {/* Make it right — vivid neutral-surface before-and-after transformation */}
       <section
         aria-labelledby="correction-heading"
-        className="mx-auto max-w-[1240px] border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="mx-auto max-w-[1340px] px-5 py-14 sm:px-8 sm:py-20"
       >
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2
-              id="correction-heading"
-              className="font-editorial text-[clamp(2.75rem,5vw,4.35rem)] leading-[1.01] tracking-[-0.02em] text-[#F2F1ED]"
+        <div className="mx-auto max-w-[42rem] text-center">
+          <h2
+            id="correction-heading"
+            className="font-editorial text-[clamp(3rem,5.4vw,4.8rem)] leading-[0.98] tracking-[-0.022em] text-[#F5F5F2]"
+          >
+            Make it right.
+          </h2>
+          <p className="mt-4 text-[18px] leading-[1.55] text-[#B8B8B4]">
+            Correct wrong answers instead of letting them repeat.
+          </p>
+
+          <div className="mt-7 inline-flex items-center rounded-[6px] border border-[#323232] bg-[#121212] p-1">
+            <button
+              type="button"
+              onClick={() => setCorrected(false)}
+              aria-pressed={!corrected}
+              className={`rounded-[4px] px-4 py-2 text-[14px] font-medium transition-colors ${
+                !corrected
+                  ? "bg-[#222222] text-[#E28C8C]"
+                  : "text-[#A3A3A0] hover:text-[#F5F5F2]"
+              }`}
             >
-              Wrong answers shouldn’t repeat.
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-1">
-            <p className="text-[16px] leading-[1.65] text-[#A1A1A1]">
-              When an outdated document causes a bad reply, you do not patch a
-              prompt and hope. Trace the turn, repair the authoritative source,
-              and rerun linked checks before visitors ever see the update.
-            </p>
+              Outdated reply
+            </button>
+            <button
+              type="button"
+              onClick={() => setCorrected(true)}
+              aria-pressed={corrected}
+              className={`rounded-[4px] px-4 py-2 text-[14px] font-medium transition-colors ${
+                corrected
+                  ? "bg-[#222222] text-[#83C9A4]"
+                  : "text-[#A3A3A0] hover:text-[#F5F5F2]"
+              }`}
+            >
+              Corrected reply
+            </button>
           </div>
         </div>
 
-        {/* Step rail */}
-        <div
-          role="tablist"
-          aria-label="Correction workflow steps"
-          className="mt-12 grid grid-cols-1 border-t border-[#242424] sm:grid-cols-3"
-        >
-          {CORRECTION_STAGES.map((stage) => {
-            const active = stage.id === activeStage.id;
-            return (
-              <button
-                key={stage.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setStageId(stage.id)}
-                className={`border-b border-[#242424] px-0 py-5 text-left transition-colors sm:px-5 sm:first:pl-0 sm:last:pr-0 ${
-                  active
-                    ? "border-b-[#F2F1ED] text-[#F2F1ED]"
-                    : "text-[#777777] hover:text-[#C8C7C3]"
-                }`}
-              >
-                <div className="flex items-center gap-3 font-mono text-[11.5px]">
-                  <span
-                    className={
-                      stage.id === "outdated" && active
-                        ? "text-[#E28C8C]"
-                        : stage.id === "checked" && active
-                          ? "text-[#83C9A4]"
-                          : active
-                            ? "text-[#F2F1ED]"
-                            : "text-[#5E5E5E]"
-                    }
-                  >
-                    {stage.step}
-                  </span>
-                  <span className="text-[14px] font-sans font-medium tracking-[-0.01em]">
-                    {stage.label}
-                  </span>
-                </div>
-                <p className="mt-2 text-[13.5px] leading-[1.55] text-[#8F8F8F]">
-                  {stage.summary}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Before / After & Source Repair canvas */}
-        <div className="mt-8 overflow-hidden rounded-[10px] border border-[#242424] bg-[#101010]">
-          {/* Shared visitor prompt bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242424] bg-[#0C0C0C] px-5 py-3.5 sm:px-7">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#777777]">
-                Visitor asked
-              </span>
-              <span className="text-[14.5px] text-[#F2F1ED]">
-                “Can I export conversations on the Starter plan?”
-              </span>
-            </div>
-            <span className="font-mono text-[11.5px] text-[#777777]">
-              {activeStage.checkNote}
+        {/* Clean neutral before/after transformation (zero muddy brown/green tint washes) */}
+        <div className="mt-10 border-y border-[#2A2A2A] py-10">
+          <p className="font-mono text-[13.5px] text-[#A3A3A0]">
+            Customer asked:{" "}
+            <span className="text-[#F5F5F2]">
+              “Can I export conversations on the Starter plan?”
             </span>
-          </div>
+          </p>
 
-          <div className="grid grid-cols-1 divide-y divide-[#242424] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            {/* Customer answer comparison */}
-            <div className="p-6 sm:p-8 lg:col-span-7">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#777777]">
-                  Customer-facing reply
-                </span>
-                <span
-                  className={`font-mono text-[11.5px] ${
-                    activeStage.answerState === "incorrect"
-                      ? "text-[#E28C8C]"
-                      : activeStage.answerState === "verified"
-                        ? "text-[#83C9A4]"
-                        : "text-[#D6BA83]"
+          <div className="mt-7 grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12 lg:gap-8">
+            {/* Before: Outdated */}
+            <div
+              className={`flex flex-col justify-between rounded-[10px] border bg-[#121212] p-8 transition-all duration-200 sm:p-10 lg:col-span-5 ${
+                !corrected
+                  ? "border-[#E28C8C] opacity-100"
+                  : "border-[#2A2A2A] border-t-2 border-t-[#E28C8C]/70 opacity-75"
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between font-mono text-[12.5px]">
+                  <span className="font-medium text-[#E28C8C]">
+                    Before · Plans v03
+                  </span>
+                  <span className="text-[#A3A3A0]">Outdated rule</span>
+                </div>
+
+                <p
+                  className={`mt-6 text-[21px] leading-[1.48] tracking-[-0.012em] sm:text-[23px] ${
+                    corrected
+                      ? "text-[#B8B8B4] line-through decoration-[#E28C8C]/70"
+                      : "text-[#F5F5F2]"
                   }`}
                 >
-                  {activeStage.answerState === "incorrect"
-                    ? "Incorrect · Stale rule"
-                    : activeStage.answerState === "verified"
-                      ? "Corrected · Checked"
-                      : "Candidate draft"}
-                </span>
-              </div>
-
-              <div
-                className={`mt-5 rounded-[8px] border p-5 transition-colors duration-200 ${
-                  activeStage.answerState === "incorrect"
-                    ? "border-[#3B2323] bg-[#140E0E]"
-                    : activeStage.answerState === "verified"
-                      ? "border-[#1F3429] bg-[#0E1511]"
-                      : "border-[#322C1F] bg-[#14120D]"
-                }`}
-              >
-                <p className="text-[16px] leading-[1.7] text-[#ECEBE7]">
-                  {activeStage.answerText}
+                  “CSV and JSON conversation exports require the Growth plan.
+                  Upgrade in Billing to enable downloads.”
                 </p>
               </div>
 
-              {/* Clean before vs after contrast footer */}
-              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#1E1E1E] pt-5 sm:grid-cols-2">
-                <div>
-                  <p className="font-mono text-[11px] text-[#E28C8C]">
-                    Before · v03
-                  </p>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#8F8F8F]">
-                    Told Starter customers to upgrade to Growth for CSV/JSON
-                    exports.
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] text-[#83C9A4]">
-                    After · v04
-                  </p>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#C8C7C3]">
-                    Confirms Starter & Growth export access and states the
-                    workspace-owner requirement.
-                  </p>
-                </div>
+              <div className="mt-8 border-t border-[#262626] pt-4">
+                <button
+                  type="button"
+                  onClick={() => setCorrected(true)}
+                  className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-[#E28C8C] transition-colors hover:text-[#F5F5F2]"
+                >
+                  <span>Improve this answer</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
               </div>
             </div>
 
-            {/* Linked underlying knowledge source */}
-            <div className="bg-[#0D0D0D] p-6 sm:p-8 lg:col-span-5">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#777777]">
-                  Linked knowledge source
+            {/* Center crisp transition arrow */}
+            <div
+              aria-hidden="true"
+              className="hidden items-center justify-center lg:col-span-2 lg:flex"
+            >
+              <div className="flex w-full items-center">
+                <span className="h-px flex-1 bg-[#3A3A3A]" />
+                <span
+                  className={`mx-3 inline-flex h-11 w-11 items-center justify-center rounded-[6px] border transition-colors ${
+                    corrected
+                      ? "border-[#83C9A4] bg-[#181818] text-[#83C9A4]"
+                      : "border-[#4A4A4A] bg-[#161616] text-[#F5F5F2]"
+                  }`}
+                >
+                  <ArrowRight size={18} strokeWidth={1.75} />
                 </span>
-                <span className="font-mono text-[11.5px] text-[#A1A1A1]">
-                  {activeStage.sourceVersion}
-                </span>
+                <span className="h-px flex-1 bg-[#3A3A3A]" />
+              </div>
+            </div>
+
+            {/* After: Corrected */}
+            <div
+              className={`flex flex-col justify-between rounded-[10px] border bg-[#151515] p-8 transition-all duration-200 sm:p-10 lg:col-span-5 ${
+                corrected
+                  ? "border-[#83C9A4] opacity-100"
+                  : "border-[#2A2A2A] border-t-2 border-t-[#83C9A4]/60 opacity-70"
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between font-mono text-[12.5px]">
+                  <span className="font-medium text-[#83C9A4]">
+                    After · Plans v04
+                  </span>
+                  <span className="text-[#83C9A4]">Checked · Release 05</span>
+                </div>
+
+                <p className="mt-6 text-[21px] leading-[1.48] tracking-[-0.012em] text-[#F5F5F2] sm:text-[23px]">
+                  “Starter and Growth workspaces can both export conversations
+                  as CSV or JSON from{" "}
+                  <span className="border-b-2 border-[#83C9A4] pb-0.5 text-white">
+                    Settings → Exports
+                  </span>
+                  . Exports are restricted to workspace owners.”
+                </p>
               </div>
 
-              <p className="mt-4 font-mono text-[12px] text-[#777777]">
-                {activeStage.sourceHeading}
+              <p className="mt-8 border-t border-[#2A2A2A] pt-4 font-mono text-[12.5px] text-[#83C9A4]">
+                Saved as a linked regression check before publish
               </p>
-
-              <div
-                className={`mt-3 border-l-2 px-4 py-3.5 text-[14px] leading-[1.65] ${
-                  activeStage.answerState === "incorrect"
-                    ? "border-[#E28C8C] bg-[#161111] text-[#C8C7C3]"
-                    : activeStage.answerState === "verified"
-                      ? "border-[#83C9A4] bg-[#101613] text-[#E4E3DF]"
-                      : "border-[#D6BA83] bg-[#16140F] text-[#E4E3DF]"
-                }`}
-              >
-                {activeStage.sourceExcerpt}
-              </div>
-
-              <div className="mt-6 flex items-center gap-2.5">
-                {stageId !== "checked" ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setStageId(stageId === "outdated" ? "repair" : "checked")
-                    }
-                    className="lattice-btn-secondary h-9 px-3.5 text-[13px]"
-                  >
-                    {stageId === "outdated"
-                      ? "Improve this answer"
-                      : "Run linked check & publish"}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setStageId("outdated")}
-                    className="inline-flex h-9 items-center gap-2 rounded-[6px] border border-[#2C2C2C] px-3.5 text-[13px] text-[#A1A1A1] transition-colors hover:border-[#444444] hover:text-[#F2F1ED]"
-                  >
-                    <RotateCcw size={13} aria-hidden="true" />
-                    <span>Replay from outdated turn</span>
-                  </button>
-                )}
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 13: Evaluation and controlled release */}
+      {/* Check before you ship — focused, high-contrast comparison & release pointer */}
       <section
         id="compare"
         aria-labelledby="evaluation-heading"
-        className="mx-auto max-w-[1240px] border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="mx-auto max-w-[1340px] scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20"
       >
-        <div className="max-w-[44rem]">
-          <h2
-            id="evaluation-heading"
-            className="font-editorial text-[clamp(2.5rem,4.5vw,3.85rem)] leading-[1.03] tracking-[-0.02em] text-[#F2F1ED]"
-          >
-            Know what changes before you publish.
-          </h2>
-          <p className="mt-5 text-[16px] leading-[1.65] text-[#A1A1A1] sm:text-[17px]">
-            Compare candidate revisions side-by-side against your current live
-            baseline. Preliminary grading helps triage differences, while human
-            verdicts stay separate and explicit before any snapshot goes live.
-          </p>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <h2
+              id="evaluation-heading"
+              className="font-editorial text-[clamp(2.85rem,4.9vw,4.4rem)] leading-[0.99] tracking-[-0.022em] text-[#F5F5F2]"
+            >
+              Check before you ship.
+            </h2>
+            <p className="mt-4 text-[18px] leading-[1.55] text-[#B8B8B4]">
+              Test changes before they reach your customers.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                setReleaseState((prev) => applyReleaseAction(prev, "05"))
+              }
+              aria-pressed={releaseState.liveRelease === "05"}
+              className={`h-11 rounded-[6px] border px-5 text-[14px] font-medium transition-colors ${
+                releaseState.liveRelease === "05"
+                  ? "border-[#83C9A4] bg-[#1A2620] text-[#83C9A4]"
+                  : "border-[#F5F5F2] bg-[#F5F5F2] text-[#080808] hover:bg-white"
+              }`}
+            >
+              {releaseState.liveRelease === "05"
+                ? "Release 05 live"
+                : "Publish Release 05"}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setReleaseState((prev) => applyReleaseAction(prev, "04"))
+              }
+              aria-pressed={releaseState.liveRelease === "04"}
+              className="inline-flex h-11 items-center gap-2 rounded-[6px] border border-[#3E3E3E] bg-[#141414] px-5 text-[14px] text-[#F5F5F2] transition-colors hover:border-[#606060] hover:bg-[#1E1E1E]"
+            >
+              <RotateCcw size={14} aria-hidden="true" />
+              <span>Rollback to 04</span>
+            </button>
+          </div>
         </div>
 
-        {/* Developer-tool precision evaluation workbench */}
-        <div className="mt-12 overflow-hidden rounded-[10px] border border-[#242424] bg-[#101010]">
-          {/* Release control strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#242424] bg-[#0C0C0C] px-5 py-4 sm:px-6">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px]">
-              <span className="text-[#F2F1ED]">
-                LIVE POINTER:{" "}
-                <strong className="font-medium text-[#83C9A4]">
-                  RELEASE {releaseState.liveRelease}
-                </strong>
-              </span>
-              <span className="text-[#777777]">
-                CANDIDATE: RELEASE {releaseState.candidateVersion}
-              </span>
+        <div className="mt-9 overflow-hidden rounded-[12px] border border-[#323232] bg-[#121212]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C2C2C] bg-[#171717] px-6 py-4 sm:px-8">
+            <div
+              role="tablist"
+              aria-label="Evaluation test cases"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {EVALUATION_CASES.slice(0, 2).map((item) => {
+                const active = item.id === activeCase.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCaseId(item.id)}
+                    className={`rounded-[6px] border px-4 py-1.5 text-[13.5px] font-medium transition-colors ${
+                      active
+                        ? "border-[#555555] bg-[#242424] text-[#F5F5F2]"
+                        : "border-transparent text-[#A3A3A0] hover:text-[#F5F5F2]"
+                    }`}
+                  >
+                    {item.question}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setReleaseState((prev) => applyReleaseAction(prev, "05"))
-                }
-                aria-pressed={releaseState.liveRelease === "05"}
-                className={`h-9 rounded-[6px] border px-3.5 text-[13px] font-medium transition-colors ${
-                  releaseState.liveRelease === "05"
-                    ? "border-[#83C9A4] bg-[#112018] text-[#83C9A4]"
-                    : "border-[#F2F1ED] bg-[#F2F1ED] text-[#080808] hover:bg-white"
-                }`}
-              >
-                {releaseState.liveRelease === "05"
-                  ? "Release 05 live"
-                  : "Publish Release 05"}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setReleaseState((prev) => applyReleaseAction(prev, "04"))
-                }
-                aria-pressed={releaseState.liveRelease === "04"}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[6px] border border-[#2E2E2E] bg-transparent px-3.5 text-[13px] text-[#D8D7D2] transition-colors hover:border-[#4A4A4A] hover:bg-[#171717]"
-              >
-                <RotateCcw size={13} aria-hidden="true" />
-                <span>Rollback to 04</span>
-              </button>
-            </div>
+            <span className="font-mono text-[13px] font-medium text-[#83C9A4]">
+              LIVE: RELEASE {releaseState.liveRelease}
+            </span>
           </div>
 
-          <div className="border-b border-[#1E1E1E] bg-[#0E0E0E] px-5 py-2.5 font-mono text-[12px] text-[#A1A1A1] sm:px-6">
-            {releaseState.lastActionNote}
-          </div>
-
-          {/* Affected questions table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left">
-              <thead>
-                <tr className="border-b border-[#242424] font-mono text-[11px] uppercase tracking-[0.07em] text-[#777777]">
-                  <th className="px-5 py-3.5 font-normal sm:px-6">
-                    Affected question
-                  </th>
-                  <th className="px-4 py-3.5 font-normal">Source delta</th>
-                  <th className="px-4 py-3.5 font-normal">
-                    Preliminary grade
-                  </th>
-                  <th className="px-5 py-3.5 font-normal sm:px-6">
-                    Human verdict
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1D1D1D]">
-                {EVALUATION_CASES.map((item) => {
-                  const selected = item.id === activeCase.id;
-                  const human = verdicts[item.id];
-                  return (
-                    <tr
-                      key={item.id}
-                      className={`transition-colors ${
-                        selected ? "bg-[#151515]" : "hover:bg-[#121212]"
-                      }`}
-                    >
-                      <td className="px-5 py-4 sm:px-6">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCaseId(item.id)}
-                          aria-pressed={selected}
-                          className="text-left text-[14px] font-medium text-[#F2F1ED] hover:underline"
-                        >
-                          {item.question}
-                        </button>
-                      </td>
-                      <td className="px-4 py-4 font-mono text-[12px] text-[#A1A1A1]">
-                        {item.sourceDelta}
-                      </td>
-                      <td className="px-4 py-4 font-mono text-[12px]">
-                        <span
-                          className={
-                            item.preliminaryGrade === "Passed"
-                              ? "text-[#83C9A4]"
-                              : "text-[#D6BA83]"
-                          }
-                        >
-                          {item.preliminaryGrade}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4 font-mono text-[12px] text-[#D8D7D2] sm:px-6">
-                        {human ? (
-                          <span className="inline-flex items-center gap-1.5 text-[#F2F1ED]">
-                            <Check
-                              size={12}
-                              className="text-[#83C9A4]"
-                              aria-hidden="true"
-                            />
-                            {human}
-                          </span>
-                        ) : (
-                          <span className="text-[#777777]">Unreviewed</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Side-by-side detail + human verdict control */}
-          <div className="border-t border-[#242424] bg-[#0C0C0C] p-5 sm:p-6">
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <div className="border-l border-[#363636] pl-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#777777]">
-                  Baseline · Release 04
-                </p>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#A1A1A1]">
-                  {activeCase.baselineSummary}
-                </p>
+          <div className="grid grid-cols-1 divide-y divide-[#2C2C2C] md:grid-cols-2 md:divide-x md:divide-y-0">
+            <div className="p-8 sm:p-10">
+              <div className="flex items-center justify-between font-mono text-[12.5px]">
+                <span className="text-[#B8B8B4]">Baseline · Release 04</span>
+                <span className="text-[#8F8F8B]">{activeCase.sourceDelta}</span>
               </div>
-              <div className="border-l border-[#83C9A4] pl-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#83C9A4]">
-                  Candidate · Release 05
-                </p>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#F2F1ED]">
-                  {activeCase.candidateSummary}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#1E1E1E] pt-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-2 font-mono text-[11.5px] text-[#777777]">
-                  Record human verdict:
-                </span>
-                {VERDICT_OPTIONS.map((option) => {
-                  const chosen = verdicts[activeCase.id] === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => handleVerdictSelect(option)}
-                      aria-pressed={chosen}
-                      className={`h-8 rounded-[6px] border px-3 text-[12.5px] transition-colors ${
-                        chosen
-                          ? "border-[#F2F1ED] bg-[#1E1E1E] text-[#F2F1ED]"
-                          : "border-[#2A2A2A] bg-[#101010] text-[#A1A1A1] hover:border-[#444444] hover:text-[#F2F1ED]"
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="font-mono text-[12px] text-[#A1A1A1]">
-                {formatVerdictStatus(verdicts, activeCase.id)}
+              <p className="mt-4 text-[18.5px] leading-[1.65] text-[#B8B8B4]">
+                {activeCase.baselineSummary}
               </p>
             </div>
+
+            <div className="border-l-0 bg-[#171717] p-8 sm:p-10">
+              <div className="flex items-center justify-between font-mono text-[12.5px]">
+                <span className="font-medium text-[#83C9A4]">
+                  Candidate · Release 05
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#83C9A4]">
+                  <Check size={14} aria-hidden="true" />
+                  Preliminary: {activeCase.preliminaryGrade}
+                </span>
+              </div>
+              <p className="mt-4 text-[18.5px] leading-[1.65] text-[#F5F5F2]">
+                {activeCase.candidateSummary}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2C2C2C] bg-[#101010] px-6 py-4 sm:px-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="mr-1 font-mono text-[12.5px] text-[#B8B8B4]">
+                Human verdict:
+              </span>
+              {VERDICT_OPTIONS.map((option) => {
+                const chosen = verdicts[activeCase.id] === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => handleVerdictSelect(option)}
+                    aria-pressed={chosen}
+                    className={`h-9 rounded-[6px] border px-3.5 text-[13px] font-medium transition-colors ${
+                      chosen
+                        ? "border-[#F5F5F2] bg-[#242424] text-[#F5F5F2]"
+                        : "border-[#383838] bg-[#161616] text-[#C8C8C4] hover:border-[#595959] hover:text-white"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="font-mono text-[12.5px] text-[#C8C8C4]">
+              {verdicts[activeCase.id]
+                ? formatVerdictStatus(verdicts, activeCase.id)
+                : releaseState.lastActionNote}
+            </p>
           </div>
         </div>
       </section>

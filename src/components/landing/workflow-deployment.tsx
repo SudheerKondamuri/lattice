@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Copy, Mail, Send } from "lucide-react";
+import { Check, Copy, Mail, Send } from "lucide-react";
 import {
   resolveWidgetPreviewReply,
   WIDGET_EMBED_SNIPPET,
@@ -15,7 +15,20 @@ const PRESET_QUESTIONS = [
   "Can you amend our custom contract?",
 ];
 
+// Coordinates for a substantial 2-tier continuous architectural lattice circuit:
+// Top rail: 01 Import -> 02 Inspect -> 03 Answer
+// Bottom return rail: 06 Publish <- 05 Check <- 04 Correct
+const NODE_POSITIONS = [
+  { x: 200, y: 105 }, // 01 Import
+  { x: 600, y: 105 }, // 02 Inspect
+  { x: 1000, y: 105 }, // 03 Answer
+  { x: 1000, y: 315 }, // 04 Correct
+  { x: 600, y: 315 }, // 05 Check
+  { x: 200, y: 315 }, // 06 Publish
+];
+
 export function WorkflowAndDeploymentSections() {
+  const [activeStageIdx, setActiveStageIdx] = useState(3);
   const [copied, setCopied] = useState(false);
   const [questionInput, setQuestionInput] = useState("");
   const [lastAsked, setLastAsked] = useState(
@@ -24,6 +37,8 @@ export function WorkflowAndDeploymentSections() {
   const [reply, setReply] = useState<WidgetReply>(() =>
     resolveWidgetPreviewReply("Can I export CSV on the Starter plan?"),
   );
+
+  const activeStage = WORKFLOW_STAGES[activeStageIdx] ?? WORKFLOW_STAGES[0];
 
   const handleCopy = async () => {
     try {
@@ -51,118 +66,290 @@ export function WorkflowAndDeploymentSections() {
 
   return (
     <>
-      {/* Section 14: Integrated architectural lifecycle */}
+      {/* Built to keep improving — Substantial Architectural Lattice Loop Diagram */}
       <section
         id="workflow"
         aria-labelledby="workflow-heading"
-        className="mx-auto max-w-[1240px] scroll-mt-16 border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="mx-auto max-w-[1340px] scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20"
       >
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2
-              id="workflow-heading"
-              className="font-editorial text-[clamp(2.5rem,4.5vw,3.85rem)] leading-[1.03] tracking-[-0.02em] text-[#F2F1ED]"
-            >
-              A maintenance loop,
-              <br />
-              not a one-time setup.
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-1">
-            <p className="text-[16px] leading-[1.65] text-[#A1A1A1]">
-              Documentation changes every week. Lattice links ingestion, live
-              conversations, corrections, checks, and release pointers into one
-              continuous cycle.
-            </p>
-          </div>
-        </div>
-
-        {/* Continuous hairline lattice diagram (horizontal spine on desktop, vertical spine on mobile) */}
-        <div className="mt-14 border-y border-[#242424]">
-          {/* Connected top architectural lattice track (desktop) */}
-          <div
-            aria-hidden="true"
-            className="hidden border-b border-[#1E1E1E] lg:grid lg:grid-cols-6"
-          >
-            {WORKFLOW_STAGES.map((stage, idx) => (
-              <div
-                key={stage.index}
-                className={`relative flex items-center px-5 py-3.5 ${
-                  idx > 0 ? "border-l border-[#1E1E1E]" : ""
-                }`}
-              >
-                <span className="inline-flex h-2 w-2 rounded-[1px] bg-[#F2F1ED]" />
-                <span className="ml-3 h-px flex-1 bg-[#2A2A2A]" />
-                {idx < WORKFLOW_STAGES.length - 1 ? (
-                  <ArrowRight
-                    size={12}
-                    strokeWidth={1.6}
-                    className="ml-2 text-[#5E5E5E]"
-                  />
-                ) : (
-                  <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.06em] text-[#777777]">
-                    Loop
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <ol className="grid grid-cols-1 divide-y divide-[#1E1E1E] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-6 lg:divide-x lg:divide-[#1E1E1E]">
-            {WORKFLOW_STAGES.map((stage, idx) => (
-              <li
-                key={stage.name}
-                className={`flex flex-col justify-between p-5 sm:p-6 ${
-                  idx >= 2 ? "sm:border-t sm:border-[#1E1E1E] lg:border-t-0" : ""
-                } ${idx % 2 === 1 ? "sm:border-l sm:border-[#1E1E1E]" : ""}`}
-              >
-                <div>
-                  <span className="font-mono text-[11.5px] text-[#777777] tabular-nums">
-                    {stage.index}
-                  </span>
-                  <h3 className="mt-3 text-[19px] font-medium tracking-[-0.015em] text-[#F2F1ED]">
-                    {stage.name}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#A1A1A1]">
-                    {stage.detail}
-                  </p>
-                </div>
-
-                <p className="mt-6 border-t border-[#1A1A1A] pt-3.5 font-mono text-[11px] leading-[1.45] text-[#777777]">
-                  → {stage.linksTo}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Section 15: Deployment & Widget Preview */}
-      <section
-        aria-labelledby="deployment-heading"
-        className="mx-auto max-w-[1240px] border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
-      >
-        <div className="max-w-[40rem]">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h2
-            id="deployment-heading"
-            className="font-editorial text-[clamp(2.5rem,4.5vw,3.85rem)] leading-[1.03] tracking-[-0.02em] text-[#F2F1ED]"
+            id="workflow-heading"
+            className="font-editorial text-[clamp(2.85rem,4.9vw,4.4rem)] leading-[0.99] tracking-[-0.022em] text-[#F5F5F2]"
           >
-            From workspace to website.
+            Built to keep improving.
           </h2>
-          <p className="mt-5 text-[16px] leading-[1.65] text-[#A1A1A1] sm:text-[17px]">
-            Embed one deferred script tag on your site. The widget mounts inside
-            a sandboxed iframe, checks your allowlisted origins, and falls back
-            to email handoff whenever a question goes beyond approved docs.
+          <p className="text-[18px] leading-[1.55] text-[#B8B8B4] md:pb-1">
+            One continuous cycle, from knowledge to release.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Minimal monochrome embed code block */}
-          <div className="flex flex-col justify-between rounded-[10px] border border-[#242424] bg-[#101010] lg:col-span-6">
+        {/* Substantial, high-contrast continuous architectural lattice loop */}
+        <div className="mt-10 overflow-hidden rounded-[12px] border border-[#303030] bg-[#111111] p-6 sm:p-10">
+          {/* Desktop / Tablet architectural loop schematic */}
+          <div className="relative hidden md:block">
+            <svg
+              viewBox="0 0 1200 420"
+              fill="none"
+              aria-hidden="true"
+              className="block h-auto w-full"
+            >
+              {/* Outer structural architectural frame truss */}
+              <rect
+                x="110"
+                y="62"
+                width="980"
+                height="296"
+                rx="18"
+                stroke="#272727"
+                strokeWidth="1.5"
+              />
+              {/* Main continuous directional loop conduit */}
+              <rect
+                x="200"
+                y="105"
+                width="800"
+                height="210"
+                rx="8"
+                stroke="#525252"
+                strokeWidth="2.5"
+              />
+              {/* Subtle internal architectural cross-lattice diagonal bracing */}
+              <line x1="200" y1="105" x2="600" y2="315" stroke="#242424" strokeWidth="1.25" />
+              <line x1="600" y1="105" x2="200" y2="315" stroke="#242424" strokeWidth="1.25" />
+              <line x1="600" y1="105" x2="1000" y2="315" stroke="#242424" strokeWidth="1.25" />
+              <line x1="1000" y1="105" x2="600" y2="315" stroke="#242424" strokeWidth="1.25" />
+
+              {/* Bold directional flow chevrons around the continuous clockwise circuit */}
+              {/* Top: Import -> Inspect -> Answer */}
+              <path d="M 392 97 L 406 105 L 392 113" stroke="#B8B8B4" strokeWidth="2.2" />
+              <path d="M 792 97 L 806 105 L 792 113" stroke="#B8B8B4" strokeWidth="2.2" />
+              {/* Right vertical descent: Answer -> Correct */}
+              <path d="M 992 203 L 1000 217 L 1008 203" stroke="#B8B8B4" strokeWidth="2.2" />
+              {/* Bottom return: Correct -> Check -> Publish */}
+              <path d="M 808 307 L 794 315 L 808 323" stroke="#B8B8B4" strokeWidth="2.2" />
+              <path d="M 408 307 L 394 315 L 408 323" stroke="#B8B8B4" strokeWidth="2.2" />
+              {/* Left vertical return: Publish -> Import (continuous loop) */}
+              <path d="M 192 217 L 200 203 L 208 217" stroke="#83C9A4" strokeWidth="2.4" />
+
+              {/* Highlight active segment connector */}
+              {(() => {
+                const curr = NODE_POSITIONS[activeStageIdx];
+                const next = NODE_POSITIONS[(activeStageIdx + 1) % 6];
+                return (
+                  <line
+                    x1={curr.x}
+                    y1={curr.y}
+                    x2={next.x}
+                    y2={next.y}
+                    stroke="#F5F5F2"
+                    strokeWidth="3"
+                  />
+                );
+              })()}
+
+              {/* Center architectural readout plaque */}
+              <rect
+                x="315"
+                y="160"
+                width="570"
+                height="100"
+                rx="8"
+                fill="#151515"
+                stroke="#3A3A3A"
+                strokeWidth="1.5"
+              />
+
+              {/* Precision machined medallions at each of the 6 stages */}
+              {WORKFLOW_STAGES.map((stage, idx) => {
+                const pos = NODE_POSITIONS[idx];
+                const isActive = idx === activeStageIdx;
+                return (
+                  <g key={stage.name}>
+                    <rect
+                      x={pos.x - 94}
+                      y={pos.y - 28}
+                      width={188}
+                      height={56}
+                      rx="7"
+                      fill={isActive ? "#F5F5F2" : "#181818"}
+                      stroke={isActive ? "#F5F5F2" : "#4A4A4A"}
+                      strokeWidth="1.75"
+                    />
+                    <text
+                      x={pos.x - 68}
+                      y={pos.y + 5}
+                      fill={isActive ? "#525252" : "#8F8F8B"}
+                      fontSize="13"
+                      fontFamily="var(--font-geist-mono), monospace"
+                    >
+                      {stage.index}
+                    </text>
+                    <text
+                      x={pos.x - 36}
+                      y={pos.y + 6}
+                      fill={isActive ? "#080808" : "#F5F5F2"}
+                      fontSize="19"
+                      fontWeight="500"
+                      fontFamily="var(--font-geist-sans), sans-serif"
+                    >
+                      {stage.name}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Live center readout text rendered completely across 1-2 clean lines */}
+              {(() => {
+                const words = activeStage.detail.split(" ");
+                const lines: string[] = [];
+                let current = "";
+                for (const word of words) {
+                  const candidate = current ? `${current} ${word}` : word;
+                  if (candidate.length > 58 && current) {
+                    lines.push(current);
+                    current = word;
+                  } else {
+                    current = candidate;
+                  }
+                }
+                if (current) lines.push(current);
+
+                return (
+                  <>
+                    <text
+                      x="600"
+                      y="191"
+                      textAnchor="middle"
+                      fill="#83C9A4"
+                      fontSize="12.5"
+                      fontFamily="var(--font-geist-mono), monospace"
+                    >
+                      {`${activeStage.index} · ${activeStage.name.toUpperCase()}  →  ${activeStage.linksTo.toUpperCase()}`}
+                    </text>
+                    {lines.slice(0, 2).map((line, lineIdx) => (
+                      <text
+                        key={lineIdx}
+                        x="600"
+                        y={218 + lineIdx * 22}
+                        textAnchor="middle"
+                        fill="#ECECE8"
+                        fontSize="14.5"
+                        fontFamily="var(--font-geist-sans), sans-serif"
+                      >
+                        {line}
+                      </text>
+                    ))}
+                  </>
+                );
+              })()}
+            </svg>
+
+            {/* Accessible interactive stage selector bar synced with the architectural diagram */}
+            <div
+              role="tablist"
+              aria-label="Lattice maintenance lifecycle"
+              className="mt-6 flex flex-wrap items-center justify-center gap-2.5 border-t border-[#262626] pt-6"
+            >
+              {WORKFLOW_STAGES.map((stage, idx) => {
+                const isActive = idx === activeStageIdx;
+                return (
+                  <button
+                    key={stage.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveStageIdx(idx)}
+                    onMouseEnter={() => setActiveStageIdx(idx)}
+                    className={`inline-flex items-center gap-2 rounded-[6px] border px-4 py-2 text-[14px] font-medium transition-colors ${
+                      isActive
+                        ? "border-[#F5F5F2] bg-[#222222] text-[#F5F5F2]"
+                        : "border-[#2F2F2F] bg-[#161616] text-[#B8B8B4] hover:border-[#4D4D4D] hover:text-[#F5F5F2]"
+                    }`}
+                  >
+                    <span className="font-mono text-[11.5px] text-[#8F8F8B]">
+                      {stage.index}
+                    </span>
+                    <span>{stage.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile compact connected stage loop */}
+          <div className="md:hidden">
+            <div
+              role="tablist"
+              aria-label="Lattice maintenance lifecycle mobile"
+              className="grid grid-cols-2 gap-2.5"
+            >
+              {WORKFLOW_STAGES.map((stage, idx) => {
+                const isActive = idx === activeStageIdx;
+                return (
+                  <button
+                    key={stage.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveStageIdx(idx)}
+                    className={`flex items-center justify-between rounded-[6px] border px-4 py-3 text-left transition-colors ${
+                      isActive
+                        ? "border-[#F5F5F2] bg-[#F5F5F2] text-[#080808]"
+                        : "border-[#323232] bg-[#171717] text-[#F5F5F2]"
+                    }`}
+                  >
+                    <span className="text-[15px] font-medium">
+                      {stage.name}
+                    </span>
+                    <span
+                      className={`font-mono text-[11.5px] ${
+                        isActive ? "text-[#525252]" : "text-[#8F8F8B]"
+                      }`}
+                    >
+                      {stage.index}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 rounded-[8px] border border-[#2F2F2F] bg-[#171717] p-4">
+              <p className="font-mono text-[12px] text-[#83C9A4]">
+                {activeStage.index} · {activeStage.name}
+              </p>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[#F5F5F2]">
+                {activeStage.detail}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ready for your website — Enlarged, crisp embed snippet & live customer widget */}
+      <section
+        aria-labelledby="deployment-heading"
+        className="mx-auto max-w-[1340px] px-5 py-14 sm:px-8 sm:py-20"
+      >
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2
+            id="deployment-heading"
+            className="font-editorial text-[clamp(2.85rem,4.9vw,4.4rem)] leading-[0.99] tracking-[-0.022em] text-[#F5F5F2]"
+          >
+            Ready for your website.
+          </h2>
+          <p className="text-[18px] leading-[1.55] text-[#B8B8B4] md:pb-1">
+            Embed Lattice directly into your website.
+          </p>
+        </div>
+
+        <div className="mt-9 grid grid-cols-1 gap-7 lg:grid-cols-12">
+          {/* Left: Enlarged, effortlessly readable embed snippet */}
+          <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#323232] bg-[#121212] lg:col-span-6">
             <div>
-              <div className="flex items-center justify-between border-b border-[#242424] bg-[#0C0C0C] px-5 py-3.5">
-                <span className="font-mono text-[12px] text-[#A1A1A1]">
-                  index.html · embed snippet
+              <div className="flex items-center justify-between border-b border-[#2C2C2C] bg-[#171717] px-6 py-4">
+                <span className="font-mono text-[13px] font-medium text-[#D2D2CE]">
+                  index.html
                 </span>
                 <button
                   type="button"
@@ -170,12 +357,12 @@ export function WorkflowAndDeploymentSections() {
                   aria-label={
                     copied ? "Embed snippet copied" : "Copy embed snippet"
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#2C2C2C] bg-[#151515] px-3 font-mono text-[11.5px] text-[#F2F1ED] transition-colors hover:border-[#444444] hover:bg-[#1E1E1E]"
+                  className="inline-flex h-9 items-center gap-2 rounded-[6px] border border-[#444444] bg-[#202020] px-3.5 font-mono text-[12.5px] font-medium text-[#F5F5F2] transition-colors hover:border-[#666666] hover:bg-[#2A2A2A]"
                 >
                   {copied ? (
                     <>
                       <Check
-                        size={13}
+                        size={14}
                         className="text-[#83C9A4]"
                         aria-hidden="true"
                       />
@@ -183,110 +370,88 @@ export function WorkflowAndDeploymentSections() {
                     </>
                   ) : (
                     <>
-                      <Copy size={13} aria-hidden="true" />
+                      <Copy size={14} aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-[1.85] text-[#D8D7D2]">
+              <pre className="overflow-x-auto p-7 font-mono text-[14.5px] leading-[2] text-[#ECECE8] sm:p-9 sm:text-[15.5px]">
                 <code>
-                  <span className="text-[#777777]">&lt;script</span>
+                  <span className="text-[#8F8F8B]">&lt;script</span>
                   {"\n  "}
-                  <span className="text-[#A1A1A1]">src</span>=
-                  <span className="text-[#F2F1ED]">
+                  <span className="text-[#B8B8B4]">src</span>=
+                  <span className="text-[#F5F5F2]">
                     &quot;https://YOUR_FRONTEND/lattice-widget.js&quot;
                   </span>
                   {"\n  "}
-                  <span className="text-[#A1A1A1]">data-agent</span>=
-                  <span className="text-[#F2F1ED]">
+                  <span className="text-[#B8B8B4]">data-agent</span>=
+                  <span className="text-[#F5F5F2]">
                     &quot;BACKEND_AGENT_UUID&quot;
                   </span>
                   {"\n  "}
-                  <span className="text-[#A1A1A1]">defer</span>
+                  <span className="text-[#B8B8B4]">defer</span>
                   {"\n"}
-                  <span className="text-[#777777]">&gt;&lt;/script&gt;</span>
+                  <span className="text-[#8F8F8B]">&gt;&lt;/script&gt;</span>
                 </code>
               </pre>
             </div>
 
-            <dl className="grid grid-cols-1 gap-4 border-t border-[#242424] bg-[#0C0C0C] px-6 py-5 sm:grid-cols-3">
-              <div>
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#777777]">
-                  Isolation
-                </dt>
-                <dd className="mt-1 text-[13px] text-[#D8D7D2]">
-                  Sandboxed iframe
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#777777]">
-                  Access control
-                </dt>
-                <dd className="mt-1 text-[13px] text-[#D8D7D2]">
-                  Allowlisted origins
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#777777]">
-                  Sessions
-                </dt>
-                <dd className="mt-1 text-[13px] text-[#D8D7D2]">
-                  Opaque visitor tokens
-                </dd>
-              </div>
-            </dl>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#2C2C2C] bg-[#161616] px-6 py-4 font-mono text-[12.5px] text-[#B8B8B4] sm:px-8">
+              <span>Sandboxed iframe</span>
+              <span className="text-[#525252]">·</span>
+              <span>Allowlisted origins</span>
+              <span className="text-[#525252]">·</span>
+              <span>Email handoff</span>
+            </div>
           </div>
 
-          {/* Right: Interactive website widget preview */}
-          <div className="flex flex-col justify-between rounded-[10px] border border-[#242424] bg-[#101010] lg:col-span-6">
+          {/* Right: Enlarged, crisp interactive website widget */}
+          <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#323232] bg-[#121212] lg:col-span-6">
             <div>
-              <div className="flex items-center justify-between border-b border-[#242424] bg-[#0C0C0C] px-5 py-3.5">
-                <span className="text-[13.5px] font-medium text-[#F2F1ED]">
+              <div className="flex items-center justify-between border-b border-[#2C2C2C] bg-[#171717] px-6 py-4">
+                <span className="text-[15px] font-medium text-[#F5F5F2]">
                   Acme Support
                 </span>
-                <span className="font-mono text-[11px] text-[#777777]">
-                  Interactive widget preview
+                <span className="font-mono text-[12px] text-[#83C9A4]">
+                  Live widget preview
                 </span>
               </div>
 
-              <div className="space-y-4 p-5 sm:p-6">
-                {/* Visitor message */}
+              <div className="space-y-5 p-6 sm:p-8">
                 <div className="flex justify-end">
-                  <div className="max-w-[85%] rounded-[8px] border border-[#2A2A2A] bg-[#1A1A1A] px-4 py-2.5 text-[14px] leading-[1.55] text-[#F2F1ED]">
+                  <div className="max-w-[85%] rounded-[8px] border border-[#3E3E3E] bg-[#202020] px-4.5 py-3 text-[15.5px] leading-[1.55] text-[#F5F5F2]">
                     {lastAsked}
                   </div>
                 </div>
 
-                {/* Widget grounded reply or email handoff */}
-                <div className="max-w-[92%] rounded-[8px] border border-[#242424] bg-[#0B0B0B] px-4 py-3.5">
-                  <p className="text-[14px] leading-[1.65] text-[#D8D7D2]">
+                <div className="max-w-[94%] rounded-[8px] border border-[#303030] bg-[#181818] px-5 py-4.5">
+                  <p className="text-[15.5px] leading-[1.68] text-[#F5F5F2]">
                     {reply.answer}
                   </p>
 
                   {reply.grounded && reply.citation && (
-                    <p className="mt-3 border-t border-[#1D1D1D] pt-2.5 font-mono text-[11.5px] text-[#83C9A4]">
-                      Source: {reply.citation}
+                    <p className="mt-3.5 border-t border-[#2A2A2A] pt-3 font-mono text-[12.5px] text-[#83C9A4]">
+                      Cited: {reply.citation}
                     </p>
                   )}
 
                   {!reply.grounded && reply.handoffEmail && (
-                    <div className="mt-3 flex items-center gap-2 border-t border-[#1D1D1D] pt-2.5 font-mono text-[11.5px] text-[#D6BA83]">
-                      <Mail size={13} aria-hidden="true" />
-                      <span>Email handoff ready → {reply.handoffEmail}</span>
+                    <div className="mt-3.5 flex items-center gap-2 border-t border-[#2A2A2A] pt-3 font-mono text-[12.5px] text-[#D6BA83]">
+                      <Mail size={14} aria-hidden="true" />
+                      <span>Email handoff → {reply.handoffEmail}</span>
                     </div>
                   )}
                 </div>
 
-                {/* Preset quick test prompts */}
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2">
                   {PRESET_QUESTIONS.map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => askQuestion(preset)}
-                      className="rounded-[6px] border border-[#242424] bg-[#0C0C0C] px-2.5 py-1.5 text-[12px] text-[#A1A1A1] transition-colors hover:border-[#3A3A3A] hover:text-[#F2F1ED]"
+                      className="rounded-[6px] border border-[#343434] bg-[#171717] px-3.5 py-2 text-[13px] text-[#D2D2CE] transition-colors hover:border-[#555555] hover:text-white"
                     >
                       {preset}
                     </button>
@@ -297,7 +462,7 @@ export function WorkflowAndDeploymentSections() {
 
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 border-t border-[#242424] bg-[#0C0C0C] p-3.5"
+              className="flex items-center gap-2.5 border-t border-[#2C2C2C] bg-[#161616] p-4"
             >
               <label htmlFor="widget-preview-input" className="sr-only">
                 Ask the preview support widget a question
@@ -307,15 +472,15 @@ export function WorkflowAndDeploymentSections() {
                 type="text"
                 value={questionInput}
                 onChange={(event) => setQuestionInput(event.target.value)}
-                placeholder="Try asking a question or testing an undocumented topic…"
-                className="h-10 flex-1 rounded-[6px] border border-[#242424] bg-[#080808] px-3.5 text-[13.5px] text-[#F2F1ED] placeholder:text-[#666666] focus:border-[#4A4A4A] focus:outline-none"
+                placeholder="Ask about exports, origins, or an undocumented topic…"
+                className="h-11 flex-1 rounded-[6px] border border-[#383838] bg-[#0B0B0B] px-4 text-[14.5px] text-[#F5F5F2] placeholder:text-[#888884] focus:border-[#666666] focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Send preview question"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[#363636] bg-[#181818] text-[#F2F1ED] transition-colors hover:bg-[#242424]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border border-[#4A4A4A] bg-[#222222] text-[#F5F5F2] transition-colors hover:bg-[#2E2E2E]"
               >
-                <Send size={14} strokeWidth={1.75} aria-hidden="true" />
+                <Send size={15} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </form>
           </div>

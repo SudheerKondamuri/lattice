@@ -24,12 +24,10 @@ test.describe("marketing page", () => {
       /lattice-header-scrolled/,
     );
 
-    await page.getByRole("link", { name: "Explore the workflow" }).click();
-    await expect(page).toHaveURL(/#workflow$/);
+    await page.getByRole("link", { name: "Explore Lattice" }).click();
+    await expect(page).toHaveURL(/#product$/);
     await expect(
-      page.getByRole("heading", {
-        name: /A maintenance loop,\s*not a one-time setup\./,
-      }),
+      page.getByRole("heading", { name: "Meet Lattice." }),
     ).toBeVisible();
     await expect(page.locator(".lattice-header")).toHaveClass(
       /lattice-header-scrolled/,
@@ -49,7 +47,7 @@ test.describe("marketing page", () => {
     expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   });
 
-  test("supports knowledge inspection, citations, correction workflow, evaluation, widget preview, and FAQ", async ({
+  test("supports live citations, knowledge switching, before/after correction, evaluation, widget preview, and FAQ", async ({
     page,
     isMobile,
   }) => {
@@ -57,33 +55,30 @@ test.describe("marketing page", () => {
     await page.context().grantPermissions(["clipboard-write"]);
     await page.goto("/");
 
-    // Knowledge source switching
-    await page
-      .getByRole("tab", { name: /Workspace migration guide/ })
-      .click();
-    await expect(
-      page.getByText("Page 11 diagram skipped OCR", { exact: false }),
-    ).toBeVisible();
-
-    // Citation inspection & undocumented handoff
+    // Meet Lattice live citation & undocumented handoff
     await page
       .getByRole("button", { name: /Inspect citation 2: Workspace permissions/ })
       .click();
     await expect(
-      page.getByText("restricted to workspace owners", { exact: false }),
+      page.getByText("restricted to workspace owners", { exact: false }).first(),
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Undocumented question" }).click();
     await expect(
-      page.getByText("Handoff routed to support@acme.example", {
-        exact: false,
-      }),
+      page.getByText("support@acme.example", { exact: false }).first(),
     ).toBeVisible();
 
-    // Correction workflow stages
-    await page.getByRole("tab", { name: /03\s*Check & publish/ }).click();
+    // Knowledge source switching
+    await page.getByRole("tab", { name: "PDF with OCR" }).click();
     await expect(
-      page.getByText("Corrected · Checked", { exact: false }),
+      page.getByText("Page 11 diagram skipped OCR", { exact: false }),
+    ).toBeVisible();
+
+    // Make it right before/after toggle
+    await page.getByRole("button", { name: "Outdated reply" }).click();
+    await page.getByRole("button", { name: "Improve this answer" }).click();
+    await expect(
+      page.getByText("Saved as a linked regression check before publish"),
     ).toBeVisible();
 
     // Evaluation human verdict & atomic publish / rollback
@@ -95,16 +90,10 @@ test.describe("marketing page", () => {
     ).toBeVisible();
 
     await page.getByRole("button", { name: "Publish Release 05" }).click();
-    await expect(
-      page.getByText("Release 05 published atomically", { exact: false }),
-    ).toBeVisible();
+    await expect(page.getByText("LIVE: RELEASE 05")).toBeVisible();
 
     await page.getByRole("button", { name: "Rollback to 04" }).click();
-    await expect(
-      page.getByText("Pointer rolled back to Release 04 instantaneously", {
-        exact: false,
-      }),
-    ).toBeVisible();
+    await expect(page.getByText("LIVE: RELEASE 04")).toBeVisible();
 
     // Embed snippet copy & widget preview handoff
     await page.getByRole("button", { name: "Copy embed snippet" }).click();
@@ -118,9 +107,7 @@ test.describe("marketing page", () => {
     await widgetInput.fill("Can you change my custom contract terms?");
     await page.getByRole("button", { name: "Send preview question" }).click();
     await expect(
-      page.getByText("I didn't find an approved source covering that question", {
-        exact: false,
-      }),
+      page.getByText("Email handoff → support@acme.example"),
     ).toBeVisible();
 
     // FAQ accordion

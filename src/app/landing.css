@@ -7,16 +7,16 @@
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   --color-bg-primary: #080808;
-  --color-bg-elevated: #101010;
-  --color-bg-secondary: #151515;
-  --color-bg-interactive: #1b1b1b;
+  --color-bg-elevated: #121212;
+  --color-bg-secondary: #171717;
+  --color-bg-interactive: #1f1f1f;
 
-  --color-border-subtle: #242424;
-  --color-border-strong: #363636;
+  --color-border-subtle: #2c2c2c;
+  --color-border-strong: #404040;
 
-  --color-ink-primary: #f2f1ed;
-  --color-ink-secondary: #a1a1a1;
-  --color-ink-tertiary: #777777;
+  --color-ink-primary: #f5f5f2;
+  --color-ink-secondary: #b8b8b4;
+  --color-ink-tertiary: #8f8f8b;
 
   --color-status-success: #83c9a4;
   --color-status-error: #e28c8c;
@@ -67,28 +67,31 @@
   }
 }
 
-/* Match body background when landing page is mounted to prevent overscroll flash */
+/* Guarantee pure opaque neutral #080808 from html through body — zero warm paper bleed */
+html:has(.lattice-page),
 body:has(.lattice-page) {
-  background-color: #080808;
-  color: #f2f1ed;
+  background-color: #080808 !important;
+  background-image: none !important;
+  color: #f5f5f2;
 }
 
 .lattice-page {
   --bg-primary: #080808;
-  --bg-elevated: #101010;
-  --bg-secondary: #151515;
-  --bg-interactive: #1b1b1b;
-  --border-subtle: #242424;
-  --border-strong: #363636;
-  --ink-primary: #f2f1ed;
-  --ink-secondary: #a1a1a1;
-  --ink-tertiary: #777777;
+  --bg-elevated: #121212;
+  --bg-secondary: #171717;
+  --bg-interactive: #1f1f1f;
+  --border-subtle: #2c2c2c;
+  --border-strong: #404040;
+  --ink-primary: #f5f5f2;
+  --ink-secondary: #b8b8b4;
+  --ink-tertiary: #8f8f8b;
   --status-success: #83c9a4;
   --status-error: #e28c8c;
   --status-warning: #d6ba83;
 
   font-family: var(--font-geist-sans), "Geist", system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-primary);
+  background-color: #080808;
+  background-image: none;
   color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -121,45 +124,43 @@ body:has(.lattice-page) {
 }
 
 .lattice-page ::selection {
-  background-color: #f2f1ed;
+  background-color: #f5f5f2;
   color: #080808;
 }
 
 .lattice-page :focus-visible {
-  outline: 2px solid #f2f1ed;
+  outline: 2px solid #f5f5f2;
   outline-offset: 2px;
 }
 
-/* Header scroll hairline state */
+/* Solid opaque sticky navigation — zero underlying text bleed */
 .lattice-header {
-  background-color: rgba(8, 8, 8, 0.82);
+  background-color: #080808;
   border-bottom: 1px solid transparent;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: border-color 180ms ease;
 }
 
 .lattice-header.lattice-header-scrolled {
-  background-color: rgba(8, 8, 8, 0.97);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: #242424;
+  background-color: #080808;
+  border-bottom-color: #2c2c2c;
 }
 
-/* Restrained rectangular buttons (6px radius, zero pills) */
+/* Crisp rectangular buttons (6px radius) */
 .lattice-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 44px;
-  padding: 0 20px;
+  height: 48px;
+  padding: 0 24px;
   border-radius: 6px;
-  background-color: #f2f1ed;
+  background-color: #f5f5f2;
   color: #080808;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
-  border: 1px solid #f2f1ed;
+  border: 1px solid #f5f5f2;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
@@ -173,60 +174,45 @@ body:has(.lattice-page) {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  height: 44px;
-  padding: 0 20px;
+  height: 48px;
+  padding: 0 24px;
   border-radius: 6px;
-  background-color: transparent;
-  color: #f2f1ed;
-  font-size: 14px;
+  background-color: #121212;
+  color: #f5f5f2;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
-  border: 1px solid #2c2c2c;
+  border: 1px solid #3c3c3c;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .lattice-btn-secondary:hover {
-  background-color: #151515;
-  border-color: #444444;
+  background-color: #1c1c1c;
+  border-color: #595959;
 }
 
-/* Seamless edge masks for studio-photographed 3D lattice sculptures */
-.lattice-hero-sculpture-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 70% 72% at 50% 53%,
-    #000000 54%,
-    rgba(0, 0, 0, 0.72) 72%,
-    transparent 94%
-  );
-  mask-image: radial-gradient(
-    ellipse 70% 72% at 50% 53%,
-    #000000 54%,
-    rgba(0, 0, 0, 0.72) 72%,
-    transparent 94%
+/* Bulletproof edge-seam overlays that merge pure-black studio edges into #080808 without mix-blend-mode */
+.lattice-edge-vignette-hero {
+  background: radial-gradient(
+    ellipse 64% 64% at 50% 50%,
+    rgba(8, 8, 8, 0) 56%,
+    rgba(8, 8, 8, 0.72) 78%,
+    #080808 94%
   );
 }
 
-.lattice-closing-sculpture-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 28%,
-    #000000 62%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 28%,
-    #000000 62%
-  );
+.lattice-edge-vignette-knowledge {
+  background:
+    linear-gradient(to bottom, #080808 0%, rgba(8, 8, 8, 0) 14%, rgba(8, 8, 8, 0) 86%, #080808 100%),
+    linear-gradient(to right, #080808 0%, rgba(8, 8, 8, 0) 10%, rgba(8, 8, 8, 0) 90%, #080808 100%);
 }
 
-/* Subtle surface hairline container */
-.lattice-panel {
-  background-color: #101010;
-  border: 1px solid #242424;
-  border-radius: 10px;
+.lattice-edge-vignette-closing {
+  background:
+    linear-gradient(to right, #080808 0%, rgba(8, 8, 8, 0.72) 24%, rgba(8, 8, 8, 0) 54%),
+    linear-gradient(to top, #080808 0%, rgba(8, 8, 8, 0) 14%),
+    linear-gradient(to bottom, #080808 0%, rgba(8, 8, 8, 0) 14%);
 }
 
 @media (prefers-reduced-motion: reduce) {

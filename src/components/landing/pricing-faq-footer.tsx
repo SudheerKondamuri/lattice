@@ -13,68 +13,58 @@ export function PricingFaqAndFooterSections() {
 
   return (
     <>
-      {/* Section 16: Simple, predictable pricing */}
+      {/* Simple, predictable pricing */}
       <section
         id="pricing"
         aria-labelledby="pricing-heading"
-        className="mx-auto max-w-[1240px] scroll-mt-16 border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="mx-auto max-w-[1340px] scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20"
       >
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2
-              id="pricing-heading"
-              className="font-editorial text-[clamp(2.5rem,4.5vw,3.85rem)] leading-[1.03] tracking-[-0.02em] text-[#F2F1ED]"
-            >
-              Simple, predictable pricing.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:pb-1">
-            <p className="max-w-[34rem] text-[16px] leading-[1.65] text-[#A1A1A1]">
-              Metered by completed customer AI replies, quality-check cases, and
-              indexed source pages. Inspection, comparison, corrections, and
-              branding removal are included on both plans.
-            </p>
-          </div>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2
+            id="pricing-heading"
+            className="font-editorial text-[clamp(2.85rem,4.9vw,4.4rem)] leading-[0.99] tracking-[-0.022em] text-[#F5F5F2]"
+          >
+            Simple, predictable pricing.
+          </h2>
+          <p className="max-w-[30rem] text-[17.5px] leading-[1.55] text-[#B8B8B4] md:pb-1 md:text-right">
+            Inspection, corrections, comparison, and branding removal are
+            included on both plans.
+          </p>
         </div>
 
-        {/* Clean 2-column architectural comparison */}
-        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-[10px] border border-[#242424] bg-[#101010] lg:grid-cols-2 lg:divide-x lg:divide-[#242424]">
+        <div className="mt-9 grid grid-cols-1 overflow-hidden rounded-[12px] border border-[#323232] bg-[#121212] lg:grid-cols-2 lg:divide-x lg:divide-[#323232]">
           {PRICING_PLANS.map((plan, index) => (
             <div
               key={plan.name}
-              className={`flex flex-col justify-between p-7 sm:p-10 ${
+              className={`flex flex-col justify-between p-8 sm:p-11 ${
                 index === 1
-                  ? "border-t border-[#242424] bg-[#131313] lg:border-t-0"
+                  ? "border-t border-[#323232] bg-[#161616] lg:border-t-0"
                   : ""
               }`}
             >
               <div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-[22px] font-medium tracking-[-0.015em] text-[#F2F1ED]">
+                  <h3 className="text-[24px] font-medium tracking-[-0.015em] text-[#F5F5F2]">
                     {plan.name}
                   </h3>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-editorial text-[48px] leading-none tracking-[-0.02em] text-[#F2F1ED] tabular-nums">
+                    <span className="font-editorial text-[56px] leading-none tracking-[-0.02em] text-[#F5F5F2] tabular-nums">
                       {plan.price}
                     </span>
-                    <span className="font-mono text-[12px] text-[#777777]">
+                    <span className="font-mono text-[13px] text-[#A3A3A0]">
                       {plan.cadence}
                     </span>
                   </div>
                 </div>
 
-                <p className="mt-4 text-[15px] leading-[1.6] text-[#A1A1A1]">
-                  {plan.summary}
-                </p>
-
-                <dl className="mt-8 divide-y divide-[#1E1E1E] border-y border-[#1E1E1E]">
+                <dl className="mt-8 divide-y divide-[#282828] border-y border-[#282828]">
                   {plan.allowances.map((row) => (
                     <div
                       key={row.label}
-                      className="flex items-center justify-between gap-4 py-3.5 text-[14px]"
+                      className="flex items-center justify-between gap-4 py-3.5 text-[15px]"
                     >
-                      <dt className="text-[#A1A1A1]">{row.label}</dt>
-                      <dd className="font-mono text-[13px] text-[#F2F1ED] tabular-nums">
+                      <dt className="text-[#C4C4C0]">{row.label}</dt>
+                      <dd className="font-mono text-[14px] font-medium text-[#F5F5F2] tabular-nums">
                         {row.value}
                       </dd>
                     </div>
@@ -92,49 +82,44 @@ export function PricingFaqAndFooterSections() {
                   }
                 >
                   <span>{plan.ctaLabel}</span>
-                  <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-3 text-[13px] leading-[1.6] text-[#777777] sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col justify-between gap-2 text-[13.5px] text-[#9A9A96] sm:flex-row sm:items-center">
           <p>
-            Proposed 14-day trial: 100 completed replies, 50 quality-check
-            cases, 50 source pages, and 10 OCR pages.
+            Proposed 14-day trial: 100 replies, 50 checks, 50 source pages, 10
+            OCR pages.
           </p>
-          <p className="font-mono text-[11.5px] text-[#777777]">
-            Documented launch pricing · Live billing comes from your connected
-            backend
+          <p className="font-mono text-[12px]">
+            Documented launch pricing · Billing connects to your backend
           </p>
         </div>
       </section>
 
-      {/* Section 17: Editorial FAQ */}
+      {/* Compact Editorial FAQ */}
       <section
         id="faq"
         aria-labelledby="faq-heading"
-        className="mx-auto max-w-[1240px] scroll-mt-16 border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="mx-auto max-w-[1340px] scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2
               id="faq-heading"
-              className="font-editorial text-[clamp(2.4rem,4.2vw,3.5rem)] leading-[1.04] tracking-[-0.02em] text-[#F2F1ED]"
+              className="font-editorial text-[clamp(2.5rem,4.3vw,3.7rem)] leading-[1.03] tracking-[-0.02em] text-[#F5F5F2]"
             >
               A few things
               <br />
               worth knowing.
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.6] text-[#A1A1A1]">
-              Direct answers on how Lattice handles sources, corrections,
-              evaluations, and widget handoffs.
-            </p>
           </div>
 
-          <div className="divide-y divide-[#242424] border-y border-[#242424] lg:col-span-8">
-            {FAQ_ENTRIES.map((item) => {
+          <div className="divide-y divide-[#2C2C2C] border-y border-[#2C2C2C] lg:col-span-8">
+            {FAQ_ENTRIES.slice(0, 5).map((item) => {
               const isOpen = openFaqId === item.id;
               const panelId = `faq-panel-${item.id}`;
               return (
@@ -149,14 +134,14 @@ export function PricingFaqAndFooterSections() {
                           prev === item.id ? null : item.id,
                         )
                       }
-                      className="flex w-full items-center justify-between gap-6 py-5 text-left text-[16.5px] font-medium tracking-[-0.01em] text-[#F2F1ED] transition-colors hover:text-white"
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium tracking-[-0.01em] text-[#F5F5F2] transition-colors hover:text-white"
                     >
                       <span>{item.question}</span>
                       <span
-                        className="shrink-0 text-[#777777]"
+                        className="shrink-0 text-[#B8B8B4]"
                         aria-hidden="true"
                       >
-                        {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                        {isOpen ? <Minus size={17} /> : <Plus size={17} />}
                       </span>
                     </button>
                   </h3>
@@ -164,7 +149,7 @@ export function PricingFaqAndFooterSections() {
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="pb-6 pr-8 text-[15px] leading-[1.7] text-[#A1A1A1]"
+                      className="pb-5 pr-8 text-[15.5px] leading-[1.68] text-[#C4C4C0]"
                     >
                       {item.answer}
                     </div>
@@ -176,42 +161,40 @@ export function PricingFaqAndFooterSections() {
         </div>
       </section>
 
-      {/* Section 18: Final Call to Action with signature closing Lattice visual */}
+      {/* Borderless Expansive Final Call to Action */}
       <section
         aria-labelledby="closing-cta-heading"
-        className="relative mx-auto max-w-[1240px] border-t border-[#1A1A1A] px-5 py-24 sm:px-8 sm:py-32 lg:py-36"
+        className="relative overflow-hidden border-t border-[#222222] bg-[#080808]"
       >
-        <div className="relative overflow-hidden rounded-[10px] border border-[#242424] bg-[#080808]">
-          {/* Signature closing brushed-titanium sculpture emerging from right darkness */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] mix-blend-lighten md:block"
-          >
-            <div className="lattice-closing-sculpture-mask relative h-full w-full">
-              <Image
-                src={closingSculpture}
-                alt=""
-                fill
-                sizes="(max-width: 1240px) 62vw, 760px"
-                referrerPolicy="no-referrer"
-                className="object-cover object-right-bottom opacity-95 select-none"
-              />
-            </div>
-          </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[64%] overflow-hidden md:block"
+        >
+          <Image
+            src={closingSculpture}
+            alt=""
+            fill
+            sizes="(max-width: 1440px) 64vw, 960px"
+            referrerPolicy="no-referrer"
+            className="object-cover object-right-bottom brightness-[1.12] contrast-[1.06] select-none"
+          />
+          <div className="lattice-edge-vignette-closing absolute inset-0" />
+        </div>
 
-          <div className="relative z-10 max-w-[36rem] p-8 sm:p-12 lg:p-16">
+        <div className="relative z-10 mx-auto max-w-[1340px] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+          <div className="max-w-[36rem]">
             <h2
               id="closing-cta-heading"
-              className="font-editorial text-[clamp(2.75rem,5vw,4.35rem)] leading-[1.01] tracking-[-0.02em] text-[#F2F1ED]"
+              className="font-editorial text-[clamp(3.1rem,5.8vw,5.25rem)] leading-[0.96] tracking-[-0.024em] text-[#F5F5F2]"
             >
               Support you can
               <br />
               stand behind.
             </h2>
 
-            <p className="mt-5 max-w-[30rem] text-[16.5px] leading-[1.65] text-[#A1A1A1]">
-              Import your documentation, inspect the passages behind every
-              answer, and publish customer support changes on your terms.
+            <p className="mt-5 max-w-[28rem] text-[18px] leading-[1.6] text-[#C4C4C0]">
+              Import your docs, inspect every answer, and publish changes on
+              your terms.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
@@ -220,72 +203,68 @@ export function PricingFaqAndFooterSections() {
                 <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <Link href="/auth/sign-in" className="lattice-btn-secondary">
-                Sign in to workspace
+                Sign in
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 19: Minimal architectural footer */}
-      <footer className="mx-auto max-w-[1240px] border-t border-[#1A1A1A] px-5 pb-12 pt-16 sm:px-8">
+      {/* Refined Architectural Footer with clearly visible oversized Lattice wordmark */}
+      <footer className="mx-auto max-w-[1340px] border-t border-[#242424] px-5 pb-10 pt-14 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-6">
             <Link
               href="/"
               aria-label="Lattice home"
-              className="inline-flex items-center gap-2.5 text-[#F2F1ED] no-underline"
+              className="inline-flex items-center gap-3 text-[#F5F5F2] no-underline"
             >
-              <Mark size={18} />
-              <span className="text-[15px] font-medium tracking-[-0.02em]">
+              <Mark size={22} />
+              <span className="text-[18px] font-semibold tracking-[-0.025em]">
                 Lattice
               </span>
             </Link>
-            <p className="mt-4 max-w-[26rem] text-[13.5px] leading-[1.65] text-[#777777]">
-              Website-first AI customer support grounded in inspectable
-              knowledge, versioned corrections, and controlled releases.
-            </p>
-            <p className="mt-3 max-w-[26rem] font-mono text-[11.5px] leading-[1.6] text-[#666666]">
+            <p className="mt-4 max-w-[28rem] font-mono text-[12.5px] leading-[1.65] text-[#9A9A96]">
               Lattice is currently a working label. Complete live provider,
               billing, and privacy deployment checks before connecting customer
               traffic.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7 md:justify-items-end">
+          <div className="grid grid-cols-2 gap-10 md:col-span-6 md:justify-items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#8F8F8B]">
                 Product
               </p>
-              <ul className="mt-4 space-y-2.5 text-[14px]">
+              <ul className="mt-4 space-y-2.5 text-[15px]">
                 <li>
                   <a
                     href="#product"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
-                    Workspace
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#workflow"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
-                  >
-                    How it works
+                    Meet Lattice
                   </a>
                 </li>
                 <li>
                   <a
                     href="#compare"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
-                    Evaluation & releases
+                    Evaluation
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#workflow"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
+                  >
+                    Workflow
                   </a>
                 </li>
                 <li>
                   <a
                     href="#pricing"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
                     Pricing
                   </a>
@@ -294,22 +273,22 @@ export function PricingFaqAndFooterSections() {
             </div>
 
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#777777]">
-                Workspace
+              <p className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#8F8F8B]">
+                Account
               </p>
-              <ul className="mt-4 space-y-2.5 text-[14px]">
+              <ul className="mt-4 space-y-2.5 text-[15px]">
                 <li>
                   <Link
                     href="/auth/sign-up"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
-                    Create account
+                    Get started
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/auth/sign-in"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
                     Sign in
                   </Link>
@@ -317,15 +296,15 @@ export function PricingFaqAndFooterSections() {
                 <li>
                   <Link
                     href="/app"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
-                    Open app
+                    Open workspace
                   </Link>
                 </li>
                 <li>
                   <a
                     href="#faq"
-                    className="text-[#A1A1A1] no-underline transition-colors hover:text-[#F2F1ED]"
+                    className="text-[#C8C8C4] no-underline transition-colors hover:text-white"
                   >
                     FAQ
                   </a>
@@ -335,12 +314,12 @@ export function PricingFaqAndFooterSections() {
           </div>
         </div>
 
-        {/* Restrained architectural oversized wordmark closing */}
+        {/* Clearly visible, refined architectural oversized wordmark */}
         <div
           aria-hidden="true"
-          className="mt-16 overflow-hidden border-t border-[#161616] pt-8"
+          className="mt-12 overflow-hidden border-t border-[#222222] pt-6"
         >
-          <p className="font-editorial select-none text-[clamp(4.2rem,14vw,11.5rem)] leading-[0.82] tracking-[-0.03em] text-[#141414]">
+          <p className="font-editorial select-none text-[clamp(4.5rem,14.5vw,12rem)] leading-[0.84] tracking-[-0.03em] text-[#2F2F2C]">
             Lattice
           </p>
         </div>

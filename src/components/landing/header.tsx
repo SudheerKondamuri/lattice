@@ -7,7 +7,7 @@ import { Mark } from "@/components/brand";
 
 const NAV_LINKS = [
   { label: "Product", href: "#product" },
-  { label: "How it works", href: "#workflow" },
+  { label: "Workflow", href: "#workflow" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -35,53 +35,54 @@ export function LandingHeader() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`lattice-header sticky top-0 z-50 w-full ${
-        scrolled ? "lattice-header-scrolled" : ""
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
-        {/* Left: Lattice mark + wordmark */}
+    <>
+      <header
+        className={`lattice-header fixed inset-x-0 top-0 z-50 w-full ${
+          scrolled ? "lattice-header-scrolled" : ""
+        }`}
+      >
+        <div className="mx-auto flex h-[72px] max-w-[1340px] items-center justify-between px-5 sm:px-8">
+        {/* Left: Strong crisp Lattice logo + wordmark */}
         <Link
           href="/"
           aria-label="Lattice home"
-          className="inline-flex items-center gap-2.5 text-[#F2F1ED] no-underline transition-opacity hover:opacity-85"
+          className="inline-flex items-center gap-3 text-[#F5F5F2] no-underline transition-opacity hover:opacity-85"
         >
-          <span className="inline-flex h-6 w-6 items-center justify-center text-[#F2F1ED]">
-            <Mark size={20} />
+          <span className="inline-flex h-7 w-7 items-center justify-center text-[#F5F5F2]">
+            <Mark size={24} />
           </span>
-          <span className="text-[15px] font-medium tracking-[-0.02em] text-[#F2F1ED]">
+          <span className="text-[18px] font-semibold tracking-[-0.025em] text-[#F5F5F2]">
             Lattice
           </span>
         </Link>
 
-        {/* Center: Primary anchor links */}
+        {/* Center: High-readability navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-10 md:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-[14px] font-normal tracking-[-0.005em] text-[#A1A1A1] no-underline transition-colors duration-150 hover:text-[#F2F1ED]"
+              className="text-[15px] font-normal tracking-[-0.005em] text-[#C8C8C4] no-underline transition-colors duration-150 hover:text-white"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Quiet auth actions */}
-        <div className="hidden items-center gap-5 md:flex">
+        {/* Right: Crisp auth actions */}
+        <div className="hidden items-center gap-6 md:flex">
           <Link
             href="/auth/sign-in"
-            className="text-[14px] font-normal text-[#A1A1A1] no-underline transition-colors duration-150 hover:text-[#F2F1ED]"
+            className="text-[15px] font-normal text-[#C8C8C4] no-underline transition-colors duration-150 hover:text-white"
           >
             Sign in
           </Link>
           <Link
             href="/auth/sign-up"
-            className="inline-flex h-9 items-center justify-center rounded-[6px] border border-[#363636] bg-[#151515] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#F2F1ED] no-underline transition-colors duration-150 hover:border-[#555555] hover:bg-[#1F1F1F]"
+            className="inline-flex h-10 items-center justify-center rounded-[6px] border border-[#4A4A4A] bg-[#1A1A1A] px-5 text-[14.5px] font-medium tracking-[-0.01em] text-[#F5F5F2] no-underline transition-colors duration-150 hover:border-[#707070] hover:bg-[#242424]"
           >
             Get started
           </Link>
@@ -94,9 +95,13 @@ export function LandingHeader() {
           aria-expanded={mobileOpen}
           aria-controls="lattice-mobile-nav"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#242424] text-[#F2F1ED] transition-colors hover:border-[#363636] hover:bg-[#151515] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#383838] bg-[#141414] text-[#F5F5F2] transition-colors hover:border-[#555555] md:hidden"
         >
-          {mobileOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
+          {mobileOpen ? (
+            <X size={18} strokeWidth={1.75} />
+          ) : (
+            <Menu size={18} strokeWidth={1.75} />
+          )}
         </button>
       </div>
 
@@ -104,7 +109,7 @@ export function LandingHeader() {
       {mobileOpen && (
         <div
           id="lattice-mobile-nav"
-          className="border-t border-[#242424] bg-[#080808] px-5 pb-6 pt-4 md:hidden"
+          className="border-t border-[#2C2C2C] bg-[#080808] px-5 pb-7 pt-4 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {NAV_LINKS.map((item) => (
@@ -112,12 +117,12 @@ export function LandingHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-[#1A1A1A] py-3.5 text-[15px] text-[#D8D7D2] no-underline transition-colors hover:text-[#F2F1ED]"
+                className="border-b border-[#222222] py-3.5 text-[16px] text-[#F5F5F2] no-underline transition-colors hover:text-white"
               >
                 {item.label}
               </a>
             ))}
-            <div className="mt-5 flex flex-col gap-3">
+            <div className="mt-6 flex flex-col gap-3">
               <Link
                 href="/auth/sign-up"
                 onClick={() => setMobileOpen(false)}
@@ -136,6 +141,8 @@ export function LandingHeader() {
           </nav>
         </div>
       )}
-    </header>
+      </header>
+      <div className="h-[72px] w-full shrink-0" aria-hidden="true" />
+    </>
   );
 }
